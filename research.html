@@ -7,8 +7,8 @@
   <title>Research — Hekai Bu</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/style.css?v=6">
+  <script defer src="assets/site.js?v=6"></script>
 </head>
 <body id="home" class="inner" data-title="卜河凯 · 科研">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -44,25 +44,22 @@
     <div class="label"><b>nm &nbsp; / &nbsp; 10⁻⁹ m</b> <span data-zh="科研">Research</span></div>
     <div class="research-body">
       <div class="science">
-        <h1 class="heading" data-zh="层与层之间，热如何传递？">How does heat<br> cross <em>layers?</em></h1>
-        <p><span data-zh="把两片原子层叠在一起，将其中一层轻轻转动。两层晶格交叠，形成纳米尺度的莫尔纹。我研究这种变化会怎样影响热从一层传到另一层。">Stack two sheets of atoms and turn one slightly. Their overlapping lattices form a new pattern that can span many nanometres. I study how this changes the way heat moves from one sheet to the other.</span></p>
-        <p><span data-zh="我们用机器学习描述层内成键，用物理模型描述层间相互作用。在樊哲勇的协助下，我在 GPUMD 和 LAMMPS 中实现了 NEP + ILP 混合势。">My collaborators and I model the bonds within each sheet using machine learning and the forces between sheets using physics. I implemented the NEP + ILP approach in both GPUMD and LAMMPS with help from Zheyong Fan.</span></p>
+        <h1 class="heading" data-zh="层状材料中的热输运">Heat flow between layers</h1>
+        <p><span data-zh="我研究热在原子层之间怎样传递。把一层材料转动几度，上下两层原子的相对位置就会改变。我用分子动力学模拟来研究这对界面传热的影响。">I study how heat moves between atomically thin sheets. Even a small twist changes which atoms sit above one another. My simulations explore what this means for heat crossing the interface.</span></p>
+        <p><span data-zh="我们用机器学习势描述层内成键，用物理模型描述层间相互作用。在樊哲勇的协助下，我在 GPUMD 和 LAMMPS 中实现了 NEP + ILP 混合势。">We use a machine-learned potential for the bonds within each layer and a physical model for the forces between layers. With help from Zheyong Fan, I implemented NEP + ILP in GPUMD and LAMMPS.</span></p>
         <div class="links">
           <a href="https://doi.org/10.1016/j.jmps.2026.106540" class="text-link" target="_blank" rel="noopener"><span data-zh="方法 · JMPS">Method · JMPS</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
           <a href="https://doi.org/10.1021/acs.jctc.5c01950" class="text-link" target="_blank" rel="noopener"><span data-zh="热输运 · JCTC">Heat transport · JCTC</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
         </div>
       </div>
-      <figure class="crystal">
-        <div class="lattice">
-          <img src="assets/lattice.svg" alt="Two honeycomb lattices" data-alt="双层蜂窝晶格结构">
-          <img class="upper" src="assets/lattice.svg" alt="">
-        </div>
-        <figcaption class="note"><span data-zh="双层原子结构示意图">Schematic of two atomic layers</span></figcaption>
+      <figure class="layer-figure">
+        <img src="assets/layer-heat.svg" alt="Three arrows show the net heat flow between two atomic layers" data-alt="三支箭头表示两层原子之间的净热流方向">
+        <figcaption><span data-zh="热流方向示意，从较热的上层到较冷的下层。">Heat flows from the warmer layer to the cooler one.</span></figcaption>
       </figure>
     </div>
     <section id="citations" class="citations">
       <div class="impact">
-        <h3><span data-zh="被引情况">Citations</span></h3>
+        <h2><span data-zh="被引情况">Citations</span></h2>
         <dl>
           <div><dt><span data-zh="总引用">Total citations</span></dt><dd>390</dd></div>
           <div><dt><span data-zh="h 指数">h-index</span></dt><dd>6</dd></div>
@@ -123,7 +120,7 @@
 
       <li><a href="https://doi.org/10.1002/mgea.70028" target="_blank" rel="noopener">
         <span class="year">2025</span>
-        <div><h4>GPUMD 4.0: A high-performance molecular dynamics package for versatile materials simulations with machine-learned potentials</h4><p>K. Xu, <b>H. Bu</b>, S. Pan, E. Lindgren, Y. Wu, et al.</p><p>MGE Advances · 3, e70028</p></div>
+        <div><h4>GPUMD 4.0: A high-performance molecular dynamics package for versatile materials simulations with machine-learned potentials</h4><p>K. Xu, <b>H. Bu</b>, S. Pan, E. Lindgren, Y. Wu, et al.</p><p>Materials Genome Engineering Advances · 3, e70028</p></div>
         <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
 
       <li><a href="https://doi.org/10.1063/5.0278798" target="_blank" rel="noopener">

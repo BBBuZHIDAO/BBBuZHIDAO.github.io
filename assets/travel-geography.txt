@@ -1,21 +1,44 @@
-Travel atlas · data and attribution
+Travel map · sources and limitations
 
-Terrain
-Natural Earth, Gray Earth with Shaded Relief, Hypsography, Ocean Bottom, and Drainages.
-1:10m, medium resolution, 3.2.0. Public domain.
-https://www.naturalearthdata.com/downloads/10m-raster-data/10m-gray-earth/
-https://www.naturalearthdata.com/about/terms-of-use/
-https://naturalearth.s3.amazonaws.com/10m_raster/GRAY_LR_SR_OB_DR.zip
+Map illustration
+Maitian MaiLin, China administrative offical.svg, 21 September 2024,
+15:27 UTC revision. The artist credits China administrative PRC.svg
+(PD-self) as the source. The illustration is available under CC0 1.0.
+https://commons.wikimedia.org/wiki/File:China_administrative_offical.svg
+https://commons.wikimedia.org/wiki/File:China_administrative_PRC.svg
+https://creativecommons.org/publicdomain/zero/1.0/
 
-Regional WGS84 grid in geographic coordinates. West 90° E, east 142° E,
-south 18° N, north 52° N. The local WebP is a terrain rendering of the grid.
-No administrative boundaries, route lines, or private location history.
+The local adaptation in china-provinces.js groups the drawing into 34
+province-level shapes. It removes the original city symbols, changes the
+colours and places the southern islands in a separate inset. The main view
+and inset share the same source paths. Their extents overlap near Hainan.
 
-Place list supplied by Hekai Bu. The approximate locations of city centres,
-mountains and Pingtan County come from the geographic coordinate fields at
-the pages below. Markers describe places, not actual trip routes, dates or
-precise personal positions.
+Coordinates
+The project function accepts east longitude and north latitude in decimal
+degrees. It returns x and y on a 1000 by 830 main canvas measured from the
+upper left. The inset uses its own scale and origin.
 
+The source drawing does not specify a geographic reference system.
+An approximate Lambert conformal conic model was fitted to the 34 city
+symbols, with independent x and y scales and a small vertical adjustment
+for coastal markers. Allow several canvas units of uncertainty. The drawing
+is intended for browsing a photo collection. It is unsuitable for navigation,
+boundary determination, distance estimates or precise location tracking.
+
+Use and review
+CC0 covers copyright permissions. The illustration has no verified official
+map review number. Check the map review requirements for any intended public
+use in mainland China. See the Map Administration Regulations, particularly
+Articles 2 and 15, and the Shanghai planning authority's guidance.
+https://xzfg.moj.gov.cn/front/law/detail?LawID=421
+https://ghzyj.sh.gov.cn/hyxw/20210903/9093fbde4603462db0cedb3d4772b810.html
+
+Destinations
+Hekai Bu supplied the list of places. Markers represent approximate city
+centres, counties or landmarks. They do not describe routes or individual
+photo locations. The marker for 萨武神山 represents the surrounding area.
+
+Coordinate references for the original twelve destinations
 https://en.wikipedia.org/wiki/Wuhan
 https://en.wikipedia.org/wiki/Mount_Tai
 https://en.wikipedia.org/wiki/Mount_Song
@@ -28,3 +51,15 @@ https://en.wikipedia.org/wiki/Harbin
 https://en.wikipedia.org/wiki/Liuzhou
 https://en.wikipedia.org/wiki/Zunyi
 https://en.wikipedia.org/wiki/Changsha
+
+Additional place references
+https://en.wikipedia.org/wiki/Beijing
+https://en.wikipedia.org/wiki/Chengdu
+https://en.wikipedia.org/wiki/Mount_Wugong
+https://en.wikipedia.org/wiki/Mount_Longhu
+https://en.wikipedia.org/wiki/Jinzhou
+https://en.wikipedia.org/wiki/Shenzhen
+https://en.wikipedia.org/wiki/Luoyang
+
+Sawu area reference (Xiaojin County, Sichuan)
+https://xiaojin.gov.cn/xjxrmzf/c100130/202503/331ef468068f45068410d226d5ba2434.shtml

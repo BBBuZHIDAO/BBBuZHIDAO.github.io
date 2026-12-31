@@ -128,9 +128,35 @@ function makeCrystal(canvas) {
     ctx.font='italic 600 '+Math.round(20*u)+'px Georgia,serif';
     ctx.textAlign='center';
     ctx.lineWidth=3*u;ctx.strokeStyle='#231d19c4';ctx.fillStyle='#fff8e6';
-    for (const [t,label] of [[.30,'F'],[.70,'−F']]) {
+    for (const [t,label] of [[.30,'F₁'],[.70,'F₂']]) {
       const x=a.x+t*dx,y=a.y+t*dy-14*u;
       ctx.strokeText(label,x,y);ctx.fillText(label,x,y);
+    }
+    ctx.restore();
+  }
+  // Cross-plane heat current, schematic only. Anchor both endpoints to
+  // the same projected plane heights used to render the atoms.
+  function heat(p, pitch, separation, focal, distance) {
+    const alpha=smooth(.57,.88,p)*(1-smooth(1.21,1.49,p));
+    if(alpha<=0)return;
+    const top=separation*Math.sin(pitch)*focal/(distance-separation*Math.cos(pitch));
+    const bottom=separation*Math.sin(pitch)*focal/(distance+separation*Math.cos(pitch));
+    const y1=h/2-top*.78, y2=h/2+bottom*.77;
+    const k=Math.min((y2-y1)/34,1.35*w/canvas.clientWidth);
+    const gradient=ctx.createLinearGradient(0,y1,0,y2);
+    gradient.addColorStop(0,'#ffc08e');
+    gradient.addColorStop(.46,'#fff3d9');
+    gradient.addColorStop(1,'#91ddff');
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.lineJoin=ctx.lineCap='round';
+    for(const offset of [-3.7,0,3.7]){
+      const x=w/2+offset*focal/distance;
+      ctx.beginPath();
+      ctx.moveTo(x,y1);ctx.lineTo(x,y2);
+      ctx.moveTo(x-6*k,y2-8*k);ctx.lineTo(x,y2);ctx.lineTo(x+6*k,y2-8*k);
+      ctx.lineWidth=5.8*k;ctx.strokeStyle='#0f161cdb';ctx.stroke();
+      ctx.lineWidth=2.9*k;ctx.strokeStyle=gradient;ctx.stroke();
     }
     ctx.restore();
   }
@@ -139,7 +165,9 @@ function makeCrystal(canvas) {
     const overhead=smooth(1.06,1.60,p);
     const midX=w*.50,midY=h*.50;
     const extent=Math.min(w*.96,h*1.34);
-    const pitch=.74+.43*far-.38*overhead;
+    const heatView=smooth(.36,.96,p);
+    const pitch=.74+.43*far+.173*heatView-.38*overhead;
+    const separation=1.24+.85*heatView;
     const sp=Math.sin(pitch), cp=Math.cos(pitch);
     const distance=4.34*Math.pow(11.7,far)*Math.pow(1.48,overhead);
     const focal=extent*2.37;
@@ -148,7 +176,7 @@ function makeCrystal(canvas) {
     for(let layer=1;layer>=0;layer--){
       const spin=.255-.55*far+.23*p+layer*(.06+.14*far+.06*overhead);
       const c=Math.cos(spin),s=Math.sin(spin);
-      const z=1.24*far-2.48*layer;
+      const z=separation*(far-2*layer);
       for(let i=0;i<sites.length;i++){
         const x=sites[i].x-focusX,y=sites[i].y;
         const xx=x*c-y*s,yy=x*s+y*c;
@@ -186,6 +214,7 @@ function makeCrystal(canvas) {
       ctx.globalAlpha=1;
     }
     forces(p);
+    heat(p,pitch,separation,focal,distance);
   }
   return {resize,draw};
 }
@@ -207,7 +236,7 @@ const copies=chapters.map(el=>el.querySelector('.scene-copy'));
 const dishes=section.querySelector('.dishes');
 const portrait=visuals[3].querySelector('img');
 const earth=visuals[4].querySelector('.tm-earth');
-const labels=visuals[4].querySelectorAll('.tm-name,.tm-geometry');
+const labels=visuals[4].querySelectorAll('.places-group');
 let crystal, ready=false, stride=1, start=0, finish=0, active=-1;
 let target=0, rendered=NaN, raf=0, previousTime=0;
 const zoom=(el,scale)=>{if(el)el.style.transform='scale('+scale.toFixed(4)+')'};

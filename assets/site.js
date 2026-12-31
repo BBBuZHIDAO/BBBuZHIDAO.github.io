@@ -119,26 +119,13 @@ function bindArrows(area, move) {
   }, {passive:true});
 }
 
-const projects = all('.projects details');
-for (const item of projects) {
-  $('summary',item).onclick = e => {
-    e.preventDefault();
-    const expand = !item.open;
-    projects.forEach(p => p.open = expand && p === item);
-    if (expand && matchMedia('(max-width:780px)').matches) {
-      const y = item.getBoundingClientRect().top;
-      if (y < $('.top').offsetHeight || y > innerHeight / 2)
-        item.scrollIntoView({block:'start'});
-    }
-  };
-}
-
 const gallery = $('#gallery');
 if (gallery && gallery.showModal) {
   let photos, index;
   function view(delta) {
     index = (index + delta + photos.length) % photos.length;
     const shot = photos[index];
+    $('.viewer').classList.toggle('single',photos.length===1);
     const title = chinese ? shot.dataset.cn : shot.dataset.en;
     $('.viewer img').src = shot.href;
     $('.viewer img').alt = title;
@@ -146,12 +133,12 @@ if (gallery && gallery.showModal) {
     $('.legend small').textContent = two(index+1) + ' / ' + two(photos.length);
   }
   all('[data-gallery]').forEach(group => {
-    const items = all('.shot',group);
+    const shots = all('.shot',group);
     all('.shot,[data-open]',group).forEach(trigger => trigger.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      photos = items;
-      index = Math.max(0, items.indexOf(trigger));
+      photos = shots.filter(a => !a.closest('[hidden]'));
+      index = Math.max(0, photos.indexOf(trigger));
       view(0);
       gallery.showModal();
     });

@@ -7,12 +7,13 @@
   <title>Hekai Bu — Different scales of life.</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/site.js"></script>
-  <script defer src="assets/travel-map.js"></script>
-  <link rel="stylesheet" href="assets/scales.css">
-  <script defer src="assets/scales.js"></script>
-  <link rel="stylesheet" href="assets/travel-map.css">
+  <link rel="stylesheet" href="assets/style.css?v=6">
+  <script defer src="assets/site.js?v=6"></script>
+  <script defer src="assets/china-provinces.js?v=6"></script>
+  <script defer src="assets/travel-map.js?v=6"></script>
+  <link rel="stylesheet" href="assets/scales.css?v=6">
+  <script defer src="assets/scales.js?v=6"></script>
+  <link rel="stylesheet" href="assets/travel-map.css?v=6">
 </head>
 <body id="home" class="landing" data-title="卜河凯 · 生活的不同尺度">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -52,7 +53,7 @@
         <a class="text-link" href="cv.html"><span data-zh="学术简历">Academic CV</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
         <a href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&amp;hl=en" class="text-link" target="_blank" rel="noopener"><span data-zh="谷歌学术">Scholar</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
         <a href="https://github.com/BBBuZHIDAO" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-        <a class="text-link" href="research.html#citations"><span data-zh="引用趋势">Citations</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+
       </div>
     </div>
     <a class="portrait" href="modeling.html" aria-label="Modeling portfolio" data-label="模特作品"><img fetchpriority="high" src="assets/photos/profile.webp" alt="Hekai Bu in profile" data-alt="卜河凯的侧影"></a>
@@ -76,16 +77,16 @@
           <div class="scene-copy">
             <div class="coordinate"><b>Å</b><small>10⁻¹⁰ m</small><span data-zh="软件">Software</span></div>
             <h3><span data-zh="原子之间的力">A pair of atoms</span></h3>
-            <p><span data-zh="这对箭头画的是两个原子相互吸引的情形。做分子动力学模拟时，我写的 GPU 程序要在每个时间步，算出数百万个原子各自受到的力。">These two arrows show how a pair of atoms can pull on each other. I write GPU code to calculate the forces on millions of atoms, one time step at a time.</span></p>
+            <p><span data-zh="F₁ 和 F₂ 是这两个原子对彼此施加的力。每走一个时间步，我写的 GPU 程序就要算出数百万个原子各自受到的合力。">F₁ and F₂ show the forces these two atoms exert on each other. I write GPU code to calculate the net force on each of millions of atoms at every time step.</span></p>
             <a class="text-link" href="software.html"><span data-zh="看我写的软件">Software I work on</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
         </article>
         <article class="stop research" id="scale-research">
-          <div class="visual"><div class="lattice"><img src="assets/lattice.svg" alt=""><img class="upper" src="assets/lattice.svg" alt=""></div></div>
+          <div class="visual"><img class="heat-sketch" src="assets/layer-heat.svg" alt="Heat flows from the warmer layer to the cooler one" data-alt="热量由较热的一层流向较冷的一层"></div>
           <div class="scene-copy">
             <div class="coordinate"><b>nm</b><small>10⁻⁹ m</small><span data-zh="科研">Research</span></div>
             <h3><span data-zh="轻轻转动一层原子">Two layers, slightly twisted</span></h3>
-            <p><span data-zh="把两层薄得只有一个原子的材料叠在一起，轻轻转动其中一层。热从一层传到另一层，是更容易了，还是更难了？这是我在研究的问题之一。">What happens to the flow of heat if you turn one sheet of atoms just a few degrees? It’s one of the questions I study.</span></p>
+            <p><span data-zh="热从较热的一层传到较冷的一层。把其中一层轻轻转过几度，热量穿过界面的速度会变吗？">Heat flows from the warmer sheet to the cooler one. How does the flow change if I rotate one sheet by a few degrees?</span></p>
             <a class="text-link" href="research.html"><span data-zh="研究与论文">Research and papers</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
         </article>
@@ -112,7 +113,7 @@
           <div class="scene-copy">
             <div class="coordinate"><b>km</b><small>10³ m</small><span data-zh="旅行">Travel</span></div>
             <h3><span data-zh="走过的地方">Where I’ve been</span></h3>
-            <p><span data-zh="从武汉的江边到华山的山脊，地图上记着一些我走过的地方。小八也跟着去了柳州和遵义。">A few favourite stops, from the Yangtze in Wuhan to the ridges of Mount Hua. My smallest travel companion has made it to Liuzhou and Zunyi, too.</span></p>
+            <p><span data-zh="在庐山等日出，在兰州坐筏子，在九江看夜里的琵琶亭。沿着地图上的点，可以翻到这些照片。">Sunrise on Mount Lu, a raft ride in Lanzhou and the lights at Pipa Pavilion in Jiujiang. I keep these photos by place.</span></p>
             <a class="text-link" href="travel.html"><span data-zh="地图与旅行照片">Map and travel photos</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
         </article>
@@ -126,7 +127,7 @@
   <section class="featured chapter wrap" id="featured">
     <div class="section-head">
       <h2><span data-zh="代表作">Selected work</span></h2>
-      <div class="work-links"><a class="text-link" href="research.html#citations"><span data-zh="引用趋势">Citations</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a><a class="text-link" href="research.html#publications"><span data-zh="全部论文">All publications</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></div>
+      <div class="work-links"><a class="text-link" href="research.html#publications"><span data-zh="全部论文">All publications</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></div>
     </div>
     <div class="features">
       <article>
