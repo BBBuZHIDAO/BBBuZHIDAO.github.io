@@ -73,8 +73,10 @@ https://www.openstreetmap.org/node/4076799624
 https://www.openstreetmap.org/node/244081266
 华山 · 华山南峰    110.0781083, 34.4777908
 https://www.openstreetmap.org/node/2260053296
-嵩山 · 连天峰    112.9349216, 34.4726536
-https://www.openstreetmap.org/node/5914971049
+嵩山 · 太室山峻极峰    113.040673, 34.5110599
+https://www.openstreetmap.org/node/1915978732
+上海 · 上海市    121.4691024, 31.2323437
+https://www.openstreetmap.org/node/778910398
 萨武神山 · 萨武主峰    102.2939128, 31.3918243
 https://www.openstreetmap.org/node/13037462143
 武汉 · 武汉市    114.2921197, 30.578891

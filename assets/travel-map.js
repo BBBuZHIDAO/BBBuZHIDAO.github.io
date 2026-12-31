@@ -15,11 +15,12 @@
     ["tai","Mount Tai","泰山","Shandong","山东",117.1032653,36.2570035,37],
     ["lanzhou","Lanzhou","兰州","Gansu","甘肃",103.8394984,36.0526223,62],
     ["luoyang","Luoyang","洛阳","Henan","河南",112.4477046,34.6196539,41],
+    ["song","Mount Song","嵩山","Henan","河南",113.040673,34.5110599,41],
     ["hua","Mount Hua","华山","Shaanxi","陕西",110.0781083,34.4777908,61],
-    ["song","Mount Song","嵩山","Henan","河南",112.9349216,34.4726536,41],
     ["sawu","Mount Sawu","萨武神山","Sichuan","四川",102.2939128,31.3918243,51],
-    ["wuhan","Wuhan","武汉","Hubei","湖北",114.2921197,30.578891,42],
+    ["shanghai","Shanghai","上海","Shanghai","上海",121.4691024,31.2323437,31],
     ["chengdu","Chengdu","成都","Sichuan","四川",104.063315,30.659867,51],
+    ["wuhan","Wuhan","武汉","Hubei","湖北",114.2921197,30.578891,42],
     ["jiujiang","Jiujiang","九江","Jiangxi","江西",115.9474861,29.6653828,36],
     ["lu","Mount Lu","庐山","Jiangxi","江西",115.9553713,29.5009084,36],
     ["changsha","Changsha","长沙","Hunan","湖南",112.9717183,28.2001495,43],
@@ -35,7 +36,7 @@
   });
   const visited=new Set(locations.map(p=>p.code));
   const pictures=Array.from(document.querySelectorAll('.trip-grid [data-place]'));
-  const photoIds=new Set(film?["lu","jiujiang","hua","beijing","lanzhou","luoyang","tai","longhu","harbin","wugong"]:pictures.map(p=>p.dataset.place));
+  const photoIds=new Set(film?["wuhan","shanghai","hua","song","lu","jiujiang","liuzhou","longhu","lanzhou","chengdu","sawu","luoyang","beijing","tai","wugong","jinzhou","harbin"]:pictures.map(p=>p.dataset.place));
   const get=id=>locations.find(p=>p.id===id);
   const name=p=>text(p.en,p.cn);
   const region=p=>text(p.region,p.local);
@@ -67,7 +68,7 @@
   const group=svg(plane,'g',{class:'places-group'});
   const labelPosition={
     harbin:[-20,0],beijing:[-20,-5],lanzhou:[-20,0],chengdu:[-33,30],
-    luoyang:[-36,-75],song:[33,23],jiujiang:[55,-26],lu:[63,19]
+    luoyang:[-36,-75],song:[33,23],jiujiang:[78,-8],lu:[85,34]
   };
   for(const p of locations){
     p.hasPhoto=photoIds.has(p.id);
@@ -90,7 +91,7 @@
   const dismiss=()=>{menu.hidden=true;menu.replaceChildren()};
   const credit=box(film?map:root,'tm-sources');
   const citation=box(credit,'tm-credit','a');
-  citation.href='assets/travel-geography.txt';
+  citation.href='assets/travel-geography.txt?v=8';
   citation.target='_blank';
   citation.rel='noopener';
   const osm=box(credit,'tm-credit','a');
@@ -273,6 +274,52 @@
   const gallery=panel.querySelector('.trip-grid');
   const back=panel.querySelector('.back-map');
   let album='';
+  // Plan each row from the original aspect ratios. Use the same source frame
+  // in the index and the lightbox, including for full-height portraits.
+  const ratio=f=>{
+    const img=f.querySelector('img');
+    return Number(img.getAttribute('width'))/Number(img.getAttribute('height'));
+  };
+  let lastWidth=0;
+  function layoutAlbum(){
+    const width=gallery.clientWidth;
+    lastWidth=width;
+    const frames=pictures.filter(f=>!f.hidden);
+    const n=frames.length;
+    gallery.classList.toggle('rows',n>=3);
+    if(n<3||!width)return;
+    const style=getComputedStyle(gallery);
+    const gap=parseFloat(style.columnGap);
+    const target=width<540 ? width*.72 : width<810 ? width*.43 : width*.30;
+    const limit=width<540 ? 2 : width<810 ? 3 : 4;
+    const stack=album&&width<=640;
+    const score=new Array(n+1).fill(Infinity),next=[];
+    score[n]=0;
+    for(let i=n-1;i>=0;i--){
+      let total=0;
+      for(let j=i;j<Math.min(n,i+(stack?1:limit));j++){
+        total+=ratio(frames[j]);
+        const height=(width-gap*(j-i))/total;
+        // A narrow portrait needs enough room for its two-line caption.
+        const minWidth=frames.slice(i,j+1).reduce((s,f)=>Math.min(s,height*ratio(f)),Infinity);
+        const cost=Math.pow(Math.log(height/target),2)+(minWidth<Math.min(142,width*.42)?1:0)+score[j+1];
+        if(cost<score[i]){score[i]=cost;next[i]=j+1}
+      }
+    }
+    for(let i=0;i<n;i=next[i]){
+      const row=frames.slice(i,next[i]);
+      const total=row.reduce((s,f)=>s+ratio(f),0);
+      const space=width-gap*(row.length-1);
+      for(const frame of row){
+        const w=space*ratio(frame)/total;
+        frame.style.setProperty('--frame',Math.max(1,w-.25)+'px');
+      }
+    }
+  }
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>{if(lastWidth!==gallery.clientWidth)layoutAlbum()}).observe(gallery);
+  }else window.addEventListener('resize',layoutAlbum);
+
   function render(){
     labelControls();
     marks();
@@ -284,8 +331,14 @@
     reset.textContent=text('Show all','查看全部');
     for(const p of locations){
       p.button.textContent=name(p);
+      const count=pictures.filter(f=>f.dataset.place===p.id).length;
+      if(count>1){
+        const number=box(p.button,'tm-count','span');
+        number.textContent=String(count);
+        number.setAttribute('aria-hidden','true');
+      }
       p.button.title=name(p)===region(p)?name(p):name(p)+' · '+region(p);
-      p.button.setAttribute('aria-label',name(p)+(p.hasPhoto?text(', with photos','，有照片'):text(', no photos yet','，暂无照片')));
+      p.button.setAttribute('aria-label',name(p)+(p.hasPhoto?text(', '+count+(count===1?' photo':' photos'),'，'+count+' 张照片'):text(', no photos yet','，暂无照片')));
     }
     root.setAttribute('aria-label',text('Places I have visited in China','我的中国旅行足迹'));
     legend.innerHTML='<i></i>'+text('Visited area','去过的省区市')+'<i></i>'+text('With photos','有照片')+'<i></i>'+text('No photo yet','暂无照片');
@@ -306,6 +359,7 @@
     gallery.classList.toggle('single',count===1);
     gallery.classList.toggle('pair',count===2);
     gallery.classList.toggle('filtered',!!album);
+    layoutAlbum();
     heading.textContent=album?name(active):text('Travel photographs','旅途相册');
     all.hidden=!album;
   }
