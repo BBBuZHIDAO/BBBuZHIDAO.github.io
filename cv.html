@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hekai Bu — Curriculum vitae</title>
+  <meta name="description" content="Academic CV of Hekai Bu. Interfacial thermal transport, hybrid interatomic potentials and GPU-accelerated molecular dynamics.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/cv.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body data-title="卜河凯 · 学术简历">
+<header class="controls">
+  <a href="index.html"><span aria-hidden="true">←</span> <span data-zh="返回主页">Home</span></a>
+  <button id="lang" hidden>中文</button>
+  <button id="print" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6m0 9h3v-8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8h3m0-4h12v7H6zM16 11h2"/></svg>
+    <span data-zh="打印 / 保存为 PDF">Print / Save PDF</span>
+  </button>
+</header>
+<main>
+  <div class="identity">
+    <p class="kicker" data-zh="学术简历">Curriculum vitae</p>
+    <h1 data-zh="卜河凯">Hekai Bu</h1>
+    <address>
+      <a href="mailto:hekai_bu@whu.edu.cn">hekai_bu@whu.edu.cn</a>
+      <a href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span data-zh="谷歌学术">Google Scholar</span></a>
+      <a href="https://github.com/BBBuZHIDAO" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://orcid.org/0009-0009-6881-3415" target="_blank" rel="noopener">ORCID 0009-0009-6881-3415</a>
+    </address>
+  </div>
+
+  <section>
+    <h2 data-zh="现任职务">Current appointments</h2>
+    <p class="pair"><b><span data-zh="智演科技（锦州）">Wisevolve, Jinzhou</span></b><span data-zh="软件开发工程师">Software Development Engineer</span></p>
+    <p class="pair"><b><span data-zh="渤海大学">Bohai University</span></b><span data-zh="科研助研">Research Assistant</span></p>
+  </section>
+
+  <section>
+    <h2 data-zh="研究方向">Research interests</h2>
+    <p><span data-zh="范德华界面的纳米尺度传热与声子输运、层状材料的机器学习原子间势、GPU 加速分子动力学。">Nanoscale heat transfer and phonon transport across van der Waals interfaces, machine-learning interatomic potentials for layered materials, and GPU-accelerated molecular dynamics.</span></p>
+  </section>
+
+  <section>
+    <h2 data-zh="教育经历">Education</h2>
+    <p class="pair"><span><b><span data-zh="武汉大学">Wuhan University</span></b> · <span data-zh="固体力学硕士">M.S. in Solid Mechanics</span></span><span class="time" data-zh="2023 年 9 月至 2026 年 6 月">Sep 2023 – Jun 2026</span></p>
+    <p class="pair"><span><b><span data-zh="武汉大学">Wuhan University</span></b> · <span data-zh="工程力学学士">B.Eng. in Engineering Mechanics</span></span><span class="time" data-zh="2019 年 9 月至 2023 年 6 月">Sep 2019 – Jun 2023</span></p>
+    <p class="distinctions"><span data-zh="曾获武汉大学二等奖学金、优秀学生荣誉（2021），全国大学生数学竞赛省级二等奖（2020）。">Honors include the Wuhan University Second-Class Scholarship and Outstanding Student Award (2021), and a provincial second prize in the National College Students’ Mathematics Competition (2020).</span></p>
+  </section>
+
+  <section>
+    <h2 data-zh="研究与软件开发">Research and software development</h2>
+    <article>
+      <h3><span data-zh="机器学习势的 GPU 加速">GPU acceleration of machine-learning potentials</span></h3>
+      <p><span data-zh="开发用于势函数训练与分子动力学模拟的软件。">Developed software for two stages of molecular dynamics.</span> <a href="https://github.com/Wisevolve/Wisevolve-Potential-Trainer" target="_blank" rel="noopener">Wisevolve Potential Trainer</a> <span data-zh="在 GPU 上训练 NEP 与 qNEP 模型。">trains NEP and qNEP models in CUDA.</span> <a href="https://github.com/Wisevolve/Wisevolve-Potential-Engine" target="_blank" rel="noopener">Wisevolve Potential Engine</a> <span data-zh="为 GPUMD 中的力计算选择 GPU 执行策略。">selects GPU execution strategies for force evaluation in GPUMD.</span></p>
+    </article>
+    <article>
+      <div class="pair"><h3><span data-zh="范德华异质结构的混合力场">Hybrid force fields for van der Waals heterostructures</span></h3><span class="time" data-zh="2023 年 6 月至 2026 年 5 月">Jun 2023 – May 2026</span></div>
+      <p><span data-zh="参与开发模块化混合势框架，结合层内机器学习势和依赖原子堆垛位置的层间势。在 GPUMD 与 LAMMPS 中实现 NEP + ILP，验证石墨烯、六方氮化硼和过渡金属硫族化合物的力学与热学性质。">Co-developed a modular framework combining intralayer machine-learning potentials with registry-dependent interlayer potentials. Implemented NEP + ILP in GPUMD and LAMMPS and tested mechanical and thermal predictions for graphene, hexagonal boron nitride and transition metal dichalcogenides.</span></p>
+    </article>
+    <article>
+      <div class="pair"><h3><a href="https://gpumd.cn/teams_en.html" target="_blank" rel="noopener">GPUMD</a> <span data-zh="与 NEP 开源开发">and NEP development</span></h3><span class="time" data-zh="2023 年 7 月至今">Jul 2023 – present</span></div>
+      <p><span data-zh="实现 SW + ILP、Tersoff + ILP 与 NEP + ILP，使用 NVIDIA Nsight Compute 分析 CUDA 内核，并参与开发">Implemented SW + ILP, Tersoff + ILP and NEP + ILP. Profiled CUDA kernels with NVIDIA Nsight Compute and contributed to</span> <a href="https://github.com/brucefan1983/GPUMD/pull/1273" target="_blank" rel="noopener"><span data-zh="弹簧加载摩擦模拟">spring-driven friction simulations</span></a> <span data-zh="和">and</span> <a href="https://github.com/brucefan1983/GPUMD/pull/1777" target="_blank" rel="noopener"><span data-zh="路径积分并行计算">parallel path-integral dynamics</span></a><span data-zh="功能。">.</span></p>
+    </article>
+  </section>
+
+  <section>
+    <h2 data-zh="企业实习">Industry experience</h2>
+    <div class="pair"><h3>YUSUR Technology · <span data-zh="C++ 软件开发实习生">C++ Software Engineering Intern</span></h3><span class="time" data-zh="2023 年 3 月至 6 月">Mar – Jun 2023</span></div>
+    <p><span data-zh="在 QEMU 中实现 QDMA 主机到设备的数据传输，并在硬件模拟器上调试 OpenNIC 驱动。">Implemented host-to-card QDMA transfers in QEMU and debugged the OpenNIC driver on a hardware simulator.</span></p>
+  </section>
+
+  <section>
+    <h2 data-zh="学术会议课程">Conference teaching</h2>
+    <div class="pair"><h3><a href="https://aircenter.nimte.ac.cn/view-31767.html" target="_blank" rel="noopener"><span data-zh="第一届 GPUMD 开发者大会，宁波">First GPUMD Developers’ Conference, Ningbo</span></a></h3><span class="time" data-zh="2025 年 7 月 1 日">1 Jul 2025</span></div>
+    <p><span data-zh="GPUMD 新增 NEP-ILP、SW-ILP、Tersoff-ILP 势函数介绍与使用。">Tutorial on using NEP + ILP, SW + ILP and Tersoff + ILP in GPUMD.</span></p>
+  </section>
+
+  <section>
+    <h2 data-zh="技术技能">Technical skills</h2>
+    <p><span data-zh="编程语言">Programming</span> · C/C++, CUDA C++, Python, MATLAB, Fortran</p>
+    <p><span data-zh="模拟与分析">Simulation and analysis</span> · GPUMD, LAMMPS, VASP, OVITO, Nsight Compute, Slurm</p>
+  </section>
+
+  <section id="publications">
+    <div class="running" aria-hidden="true"><span data-zh="卜河凯">Hekai Bu</span> <span><span data-zh="学术简历">Curriculum vitae</span></span></div>
+    <h2 data-zh="期刊论文">Journal articles</h2>
+    <ol class="citations">
+      <li>
+        <b>H. Bu</b>, W. Jiang, P. Ying, T. Liang, Z. Fan, W. Ouyang (2026). <a href="https://doi.org/10.1016/j.jmps.2026.106540" target="_blank" rel="noopener">Modular hybrid machine learning and physics-based potentials for scalable modeling of van der Waals heterostructures</a>.
+        <cite>Journal of the Mechanics and Physics of Solids</cite> <strong>210</strong>, 106540. <a href="https://arxiv.org/abs/2504.12985" target="_blank" rel="noopener">[arXiv 2504.12985]</a> <span class="credit"><span data-zh="（共同第一作者）">(co-first author)</span></span>
+      </li>
+      <li>
+        W. Jiang, <b>H. Bu</b>, T. Liang, P. Ying, Z. Fan, J. Xu, W. Ouyang (2026). <a href="https://doi.org/10.1021/acs.jctc.5c01950" target="_blank" rel="noopener">Accurate Modeling of Interfacial Thermal Transport in van der Waals Heterostructures via Hybrid Machine Learning and Registry-Dependent Potentials</a>.
+        <cite>Journal of Chemical Theory and Computation</cite> <strong>22(9)</strong>, 4699–4715. <a href="https://arxiv.org/abs/2505.00376" target="_blank" rel="noopener">[arXiv 2505.00376]</a> <span class="credit"><span data-zh="（共同第一作者）">(co-first author)</span></span>
+      </li>
+      <li>
+        W. Jiang, <b>H. Bu</b> (2026). <a href="https://doi.org/10.1039/D6CP04061F" target="_blank" rel="noopener">Interfacial reconstruction in twisted diamane revealed by machine-learned potentials</a>.
+        <cite>Physical Chemistry Chemical Physics</cite> <strong>28(48)</strong>, 30171–30181.
+      </li>
+      <li>
+        W. Jiang, <b>H. Bu</b>, X. Wu, M. Nomura, Y. Ni (2026). <a href="https://doi.org/10.1021/acsami.6c10149" target="_blank" rel="noopener">Nanopore-Induced Thickness Independence of In-Plane Thermal Transport in Few-Layer Graphitic Carbon Nitride</a>.
+        <cite>ACS Applied Materials &amp; Interfaces</cite> <strong>18(39)</strong>, 53783–53794.
+      </li>
+      <li>
+        W. Jiang, <b>H. Bu</b>, K. Zhang, B. Wu, W. Ouyang (2026). <a href="https://doi.org/10.1016/j.icheatmasstransfer.2025.109935" target="_blank" rel="noopener">Chirality-dependent strain modulation of thermal conductivity in double-walled molybdenum disulfide nanotubes</a>.
+        <cite>International Communications in Heat and Mass Transfer</cite> <strong>170</strong>, 109935.
+      </li>
+      <li>
+        W. Jiang, T. Liang, <b>H. Bu</b>, J. Xu, W. Ouyang (2025). <a href="https://doi.org/10.1021/acsnano.4c12148" target="_blank" rel="noopener">Moiré-Driven Interfacial Thermal Transport in Twisted Transition Metal Dichalcogenides</a>.
+        <cite>ACS Nano</cite> <strong>19(17)</strong>, 16287–16296. <a href="https://arxiv.org/abs/2503.09141" target="_blank" rel="noopener">[arXiv 2503.09141]</a>
+      </li>
+      <li>
+        K. Xu, <b>H. Bu</b>, S. Pan, E. Lindgren, Y. Wu, et al. (2025). <a href="https://doi.org/10.1002/mgea.70028" target="_blank" rel="noopener">GPUMD 4.0: A high-performance molecular dynamics package for versatile materials simulations with machine-learned potentials</a>.
+        <cite>MGE Advances</cite> <strong>3(3)</strong>, e70028.
+      </li>
+      <li>
+        T. Liang, W. Jiang, K. Xu, <b>H. Bu</b>, Z. Fan, W. Ouyang, J. Xu (2025). <a href="https://doi.org/10.1063/5.0278798" target="_blank" rel="noopener">PYSED: A tool for extracting kinetic-energy-weighted phonon dispersion and lifetime from molecular dynamics simulations</a>.
+        <cite>Journal of Applied Physics</cite> <strong>138(7)</strong>, 075101. <a href="https://arxiv.org/abs/2505.00353" target="_blank" rel="noopener">[arXiv 2505.00353]</a>
+      </li>
+    </ol>
+  </section>
+  <section id="preprints">
+    <h2 data-zh="预印本">Preprints</h2>
+    <ol class="citations">
+      <li>
+        F. Zhou, W. Qiu, Z. Yan, Z. Zhao, W. Jiang, D. Li, Y. Bao, X. Zhang, J. Guo, Y. Hu, <b>H. Bu</b>, et al. (2026). <a href="https://arxiv.org/abs/2612.44716" target="_blank" rel="noopener">Foundation-model knowledge distillation for high-throughput molecular dynamics across materials and interfaces</a>.
+        <cite>arXiv</cite> 2612.44716.
+      </li>
+      <li>
+        <b>H. Bu</b>, Z. Fan (2026). <a href="https://arxiv.org/abs/2612.21088" target="_blank" rel="noopener">Wisevolve Potential Trainer: Sub-Hour Training of NEP and qNEP Models on a Single GPU</a>.
+        <cite>arXiv</cite> 2612.21088.
+      </li>
+      <li>
+        W. Jiang, <b>H. Bu</b>, W. Qiu, Y. Ni (2026). <a href="https://arxiv.org/abs/2611.30015" target="_blank" rel="noopener">Nonmonotonic In-Plane Thermal Transport in Metal-Embedded Graphitic Carbon Nitride</a>.
+        <cite>arXiv</cite> 2611.30015.
+      </li>
+      <li>
+        W. Jiang, <b>H. Bu</b> (2026). <a href="https://arxiv.org/abs/2611.27103" target="_blank" rel="noopener">Axial Thermal Transport in Transition Metal Chalcogenide Nanowires from Machine-Learning Molecular Dynamics Simulations</a>.
+        <cite>arXiv</cite> 2611.27103.
+      </li>
+      <li>
+        <b>H. Bu</b>, Z. Fan (2026). <a href="https://arxiv.org/abs/2610.17366" target="_blank" rel="noopener">Wisevolve Potential Engine: Machine-Learning Molecular Dynamics at 100 Million Atom-Steps per Second on a Single GPU</a>.
+        <cite>arXiv</cite> 2610.17366.
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-zh="软件著作权">Software copyrights</h2>
+    <ol class="citations">
+      <li>Z. Liu, W. Ouyang, <b>H. Bu</b> (2023). <span data-zh="基于时序图像特征分析的目标匹配与跟踪软件">High-Performance Software for Object Matching and Tracking Based on Temporal Image Feature Analysis</span>. 2023SR0562225.</li>
+      <li>W. Ouyang, <b>H. Bu</b> (2023). <span data-zh="基于颜色特征的二维材料厚度快速测量软件">Efficient Color-Feature-Based Software for Rapid Thickness Measurement of Two-Dimensional Materials</span>. 2023SR1348265.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

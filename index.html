@@ -1,583 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- SEO & Open Graph -->
-  <meta name="description" content="Hekai Bu — Academic researcher in nanoscale heat transfer, interfacial thermal transport, and atomistic simulations; scientific software developer in GPU-accelerated molecular dynamics and machine-learning interatomic potentials. Master's student in Solid Mechanics at Wuhan University.">
-  <meta name="author" content="Hekai Bu">
-  <meta property="og:title" content="Hekai Bu — Research &amp; Development">
-  <meta property="og:description" content="Academic researcher in nanoscale heat transfer and scientific software developer in GPU-accelerated molecular dynamics.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="assets/images/me.jpg">
-
-  <title>Hekai Bu — Research &amp; Development</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hekai Bu — software engineer at Wisevolve and research assistant at Bohai University. Molecular dynamics, layered materials, photography, cooking and travel.">
+  <title>Hekai Bu — Different scales of life.</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/travel-map.js"></script>
+  <link rel="stylesheet" href="assets/scales.css">
+  <script defer src="assets/scales.js"></script>
+  <link rel="stylesheet" href="assets/travel-map.css">
 </head>
-
-<body>
-
-  <!-- =================================================================
-       Header & Navigation
-       ================================================================= -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="site-name">
-        <a href="#home">Hekai Bu</a>
-      </div>
-      <nav class="site-nav" id="siteNav">
-        <a href="#home">Home</a>
-        <a href="#research">Research</a>
-        <a href="#work">Work</a>
-        <a href="#development">Development</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#cv">CV</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<body id="home" class="landing" data-title="卜河凯 · 生活的不同尺度">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+</svg>
+<a href="#main" class="skip"><span data-zh="跳转到正文">Skip to content</span></a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Hekai Bu</a>
+    <nav id="nav" aria-label="Main" data-label="主导航">
+      <a href="software.html"><span data-zh="软件">Software</span></a>
+      <a href="research.html"><span data-zh="科研">Research</span></a>
+      <a href="cooking.html"><span data-zh="烹饪">Cooking</span></a>
+      <a href="modeling.html"><span data-zh="模特">Modeling</span></a>
+      <a href="travel.html"><span data-zh="旅行">Travel</span></a>
+      <a href="about.html"><span data-zh="关于我">About</span></a>
+    </nav>
+    <div class="actions">
+      <button id="lang" lang="zh-CN" hidden>中文</button>
+      <a href="#contact" class="contact-link"><span data-zh="联系我">Contact</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
+      <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="菜单" hidden><i></i><i></i></button>
     </div>
-  </header>
-  <div class="nav-overlay" id="navOverlay"></div>
-
-  <!-- =================================================================
-       Home / Hero — Two-column
-       ================================================================= -->
-  <section class="section hero" id="home">
-    <div class="container">
-      <div class="hero-grid">
-
-        <!-- Left column -->
-        <div class="hero-left">
-          <h1 class="hero-name">Hekai Bu</h1>
-          <p class="hero-role">
-            Master&rsquo;s Student in Solid Mechanics<br>
-            Wuhan University &middot; Wuhan, China
-          </p>
-          <div class="hero-bio">
-            <p>
-              I am a master&rsquo;s student in Solid Mechanics at Wuhan University.
-              My research focuses on <strong>nanoscale heat transfer</strong>,
-              <strong>interfacial thermal transport</strong>, and
-              <strong>atomistic simulations</strong> of two-dimensional and van der
-              Waals materials. I also develop and optimize scientific simulation
-              software, with particular interests in
-              <strong>GPU-accelerated molecular dynamics</strong>,
-              <strong>machine-learning interatomic potentials</strong>, and
-              <strong>hybrid force-field frameworks</strong> for large-scale
-              materials simulations.
-            </p>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="intro">
+      <h1 id="name">Heka<span class="accent-i"><span>i</span></span> Bu<span class="signature" data-zh="卜河凯"></span></h1>
+      <p><span data-zh="我在智演科技（锦州）做软件开发工程师，同时在渤海大学做科研助研。我写 GPU 程序，研究热怎样在原子层之间传递。">I’m a software engineer at <strong>Wisevolve</strong> and a research assistant at <strong>Bohai University</strong>. I write GPU software to study how heat travels between layers of atoms.</span></p>
+      <p class="aside"><span data-zh="我也喜欢下厨和旅行，偶尔做兼职模特。">I also cook, travel and model part-time.</span></p>
+      <div class="profile-links">
+        <a class="text-link" href="cv.html"><span data-zh="学术简历">Academic CV</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&amp;hl=en" class="text-link" target="_blank" rel="noopener"><span data-zh="谷歌学术">Scholar</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
+        <a href="https://github.com/BBBuZHIDAO" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
+        <a class="text-link" href="research.html#citations"><span data-zh="引用趋势">Citations</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+      </div>
+    </div>
+    <a class="portrait" href="modeling.html" aria-label="Modeling portfolio" data-label="模特作品"><img fetchpriority="high" src="assets/photos/profile.webp" alt="Hekai Bu in profile" data-alt="卜河凯的侧影"></a>
+  </section>
+  <section class="scales wrap" id="scales" aria-labelledby="scale-title">
+    <div class="lens">
+      <div class="tour-heading">
+        <h2 id="scale-title"><span data-zh="生活的不同尺度。">Different scales of life.</span></h2>
+        <div class="ruler journey-scale index-scale" role="group" aria-label="Jump to scale" data-label="跳到相应尺度">
+          <a href="#scale-software"><b>Å</b><span data-zh="软件">Software</span></a>
+          <a href="#scale-research"><b>nm</b><span data-zh="科研">Research</span></a>
+          <a href="#scale-cooking"><b>cm</b><span data-zh="烹饪">Cooking</span></a>
+          <a href="#scale-modeling"><b>m</b><span data-zh="模特">Modeling</span></a>
+          <a href="#scale-travel"><b>km</b><span data-zh="旅行">Travel</span></a>
+        </div>
+      </div>
+      <div class="stops">
+        <canvas aria-hidden="true" class="matter"></canvas>
+        <article class="stop software" id="scale-software">
+          <div class="visual"><img src="assets/pair.svg" alt="Forces on two atoms" data-alt="两个原子之间的力"></div>
+          <div class="scene-copy">
+            <div class="coordinate"><b>Å</b><small>10⁻¹⁰ m</small><span data-zh="软件">Software</span></div>
+            <h3><span data-zh="原子之间的力">A pair of atoms</span></h3>
+            <p><span data-zh="这对箭头画的是两个原子相互吸引的情形。做分子动力学模拟时，我写的 GPU 程序要在每个时间步，算出数百万个原子各自受到的力。">These two arrows show how a pair of atoms can pull on each other. I write GPU code to calculate the forces on millions of atoms, one time step at a time.</span></p>
+            <a class="text-link" href="software.html"><span data-zh="看我写的软件">Software I work on</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
-          <div class="hero-links">
-            <a class="hero-link" href="mailto:hekai_bu@whu.edu.cn">Email</a>
-            <a class="hero-link" href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&hl=en">Google Scholar</a>
-            <a class="hero-link" href="https://github.com/BBBuZHIDAO">GitHub</a>
-            <a class="hero-link" href="cv/CV.pdf">Download CV</a>
+        </article>
+        <article class="stop research" id="scale-research">
+          <div class="visual"><div class="lattice"><img src="assets/lattice.svg" alt=""><img class="upper" src="assets/lattice.svg" alt=""></div></div>
+          <div class="scene-copy">
+            <div class="coordinate"><b>nm</b><small>10⁻⁹ m</small><span data-zh="科研">Research</span></div>
+            <h3><span data-zh="轻轻转动一层原子">Two layers, slightly twisted</span></h3>
+            <p><span data-zh="把两层薄得只有一个原子的材料叠在一起，轻轻转动其中一层。热从一层传到另一层，是更容易了，还是更难了？这是我在研究的问题之一。">What happens to the flow of heat if you turn one sheet of atoms just a few degrees? It’s one of the questions I study.</span></p>
+            <a class="text-link" href="research.html"><span data-zh="研究与论文">Research and papers</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
-        </div>
-
-        <!-- Right column — Photo + Profile panel -->
-        <div class="hero-right">
-          <img class="hero-photo" src="assets/images/me.jpg" alt="Portrait of Hekai Bu" width="200" height="200">
-          <div class="profile-panel">
-            <div>
-              <h4>Research</h4>
-              <div class="profile-tags">
-                <span class="profile-tag">Nanoscale heat transfer</span>
-                <span class="profile-tag">Interfacial thermal transport</span>
-                <span class="profile-tag">van der Waals materials</span>
-                <span class="profile-tag">2D materials</span>
-                <span class="profile-tag">Phonon transport</span>
-                <span class="profile-tag">MD simulations</span>
-                <span class="profile-tag">ML interatomic potentials</span>
-              </div>
-            </div>
-            <div>
-              <h4>Development</h4>
-              <div class="profile-tags">
-                <span class="profile-tag">GPU acceleration</span>
-                <span class="profile-tag">GPUMD</span>
-                <span class="profile-tag">NEP</span>
-                <span class="profile-tag">LAMMPS</span>
-                <span class="profile-tag">CUDA C++</span>
-                <span class="profile-tag">Hybrid potentials</span>
-                <span class="profile-tag">HPC</span>
-              </div>
-            </div>
+        </article>
+        <article class="stop cooking" id="scale-cooking">
+          <div class="visual"><div class="dishes"><img src="assets/photos/stir.webp" decoding="async" alt="Peppers" data-alt="小炒"><img src="assets/photos/eggs-sm.webp" decoding="async" alt="Scrambled eggs" data-alt="炒蛋"><img src="assets/photos/stew-sm.webp" decoding="async" alt="Soup with wood ear mushrooms" data-alt="木耳排骨汤"></div></div>
+          <div class="scene-copy">
+            <div class="coordinate"><b>cm</b><small>10⁻² m</small><span data-zh="烹饪">Cooking</span></div>
+            <h3><span data-zh="今天吃什么">Dinner at home</span></h3>
+            <p><span data-zh="翻了翻手机里的照片，才发现我炒什么都爱放点青椒。小炒几分钟就能出锅，汤倒是可以慢慢等。">Peppers turn up in a lot of my stir-fries. And if there’s a pot of soup on the stove, I’m happy to wait for it.</span></p>
+            <a class="text-link" href="cooking.html"><span data-zh="翻翻我的家常菜">What I cook</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       Research — Three compact themes
-       ================================================================= -->
-  <section class="section" id="research">
-    <div class="container">
-      <h2 class="section-title">Research</h2>
-
-      <div class="research-grid">
-
-        <div class="research-card">
-          <h3>Interfacial Thermal Transport in van&nbsp;der&nbsp;Waals Materials</h3>
-          <p>
-            I investigate phonon transport across interfaces in
-            two-dimensional heterostructures, using molecular dynamics
-            and hybrid potentials to understand thermal conductance in
-            graphene, h-BN, and transition metal dichalcogenide systems.
-          </p>
-        </div>
-
-        <div class="research-card">
-          <h3>Phonon Transport &amp; Atomistic Simulations</h3>
-          <p>
-            I study thermal transport at the nanoscale through large-scale
-            molecular dynamics, characterizing phonon dispersion, lifetime,
-            and scattering mechanisms in low-dimensional materials with
-            GPU-accelerated frameworks.
-          </p>
-        </div>
-
-        <div class="research-card">
-          <h3>Machine-Learning &amp; Hybrid Interatomic Potentials</h3>
-          <p>
-            I develop modular frameworks that combine machine-learning
-            potentials with classical force fields to achieve near-DFT
-            accuracy at empirical-potential cost, and integrate these
-            schemes into production molecular dynamics codes.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       Selected Work — Three compact cards
-       ================================================================= -->
-  <section class="section" id="work">
-    <div class="container">
-      <h2 class="section-title">Selected Work</h2>
-
-      <div class="work-grid">
-
-        <!-- Card 1: Hybrid potentials -->
-        <div class="work-card">
-          <h3>Hybrid Machine-Learning &amp; Physics-Based Potentials</h3>
-          <p>
-            Developed a hybrid sMLP+ILP framework that combines near-DFT
-            accuracy with empirical-potential efficiency, reducing training
-            configurations by more than one order of magnitude. Validated
-            against experimental benchmarks for graphene, h-BN, and MoS<sub>2</sub>.
-          </p>
-          <span class="work-label">JMPS 2026 &middot; JCTC 2026</span>
-        </div>
-
-        <!-- Card 2: GPUMD & NEP -->
-        <div class="work-card">
-          <h3>GPUMD/NEP Development &amp; GPU Acceleration</h3>
-          <p>
-            Profiled and optimized GPU kernels achieving ~15% speedup via
-            algorithmic refactoring. Integrated hybrid potentials (SW+ILP,
-            Tersoff+ILP, NEP+ILP) and developed loading-spring friction
-            modules for GPU-accelerated dynamic simulations.
-          </p>
-          <span class="work-label">MGE Advances 2025</span>
-        </div>
-
-        <!-- Card 3: Interfacial thermal transport -->
-        <div class="work-card">
-          <h3>Interfacial Thermal Transport in 2D Heterostructures</h3>
-          <p>
-            Characterized moir&eacute;-driven thermal transport in twisted
-            transition metal dichalcogenides and chirality-dependent strain
-            effects on thermal conductivity in MoS<sub>2</sub> nanotubes using
-            large-scale MD simulations.
-          </p>
-          <span class="work-label">ACS Nano 2025 &middot; ICHMT 2026</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       Development — Theme-based contributions
-       ================================================================= -->
-  <section class="section" id="development">
-    <div class="container">
-      <h2 class="section-title">Development</h2>
-
-      <p class="dev-intro">
-        Key contributor to <strong>GPUMD</strong> and <strong>NEP</strong>
-        (Jul. 2023 – Present), focusing on GPU kernel optimization, hybrid
-        potential integration, and simulation feature development.
-      </p>
-
-      <div class="dev-grid">
-
-        <div class="dev-theme">
-          <h4>GPU Kernel Optimization</h4>
-          <p>
-            Profiled performance bottlenecks with NVIDIA Nsight Compute and
-            refactored critical GPU kernels, achieving approximately 15%
-            speedup through algorithmic optimization.
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/762">PR&nbsp;#762</a>
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/806">PR&nbsp;#806</a>
-          </p>
-        </div>
-
-        <div class="dev-theme">
-          <h4>Hybrid Potential Implementation</h4>
-          <p>
-            Integrated SW+ILP, Tersoff+ILP, and NEP+ILP hybrid potentials in
-            GPUMD and LAMMPS. Maintained the NEP_CPU repository and extended
-            the NEP&ndash;LAMMPS interface for hybrid potential support.
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/761">PR&nbsp;#761</a>
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/1062">PR&nbsp;#1062</a>
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/951">PR&nbsp;#951</a>
-            <a class="pr-link" href="https://github.com/brucefan1983/NEP_CPU/pull/34">NEP_CPU&nbsp;#34</a>
-          </p>
-        </div>
-
-        <div class="dev-theme">
-          <h4>Friction Simulation Modules</h4>
-          <p>
-            Developed loading-spring force modules for GPU-accelerated dynamic
-            friction simulations, expanding GPUMD&rsquo;s capabilities for
-            tribological modeling.
-          </p>
-        </div>
-
-        <div class="dev-theme">
-          <h4>Deep Potential Interface &amp; Documentation</h4>
-          <p>
-            Designed a ghost-atom computation module that reduces GPU memory
-            footprint and improves throughput for the Deep Potential interface.
-            Updated the official GPUMD user manual and internal developer
-            documentation.
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/827">PR&nbsp;#827</a>
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/1068">PR&nbsp;#1068</a>
-            <a class="pr-link" href="https://github.com/brucefan1983/GPUMD/pull/791">PR&nbsp;#791</a>
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       Publications — Compact with labels
-       ================================================================= -->
-  <section class="section" id="publications">
-    <div class="container-narrow">
-      <h2 class="section-title">Publications</h2>
-
-      <ol class="pub-list">
-
-        <li class="pub-item">
-          <span class="pub-number">1.</span>
-          <span class="pub-body">
-            <span class="authors">
-              <span class="self">H. Bu</span><sup>#</sup>,
-              W. Jiang<sup>#</sup>,
-              P. Ying, T. Liang, Z. Fan, W. Ouyang,
-            </span>
-            <span class="title">Modular hybrid machine learning and physics-based potentials for scalable modeling of van der Waals heterostructures,</span>
-            <span class="journal">J. Mech. Phys. Solids</span>,
-            2026, 210, 106540.
-            <span class="pub-links">
-              <a class="pub-link" href="papers/bu-2026-jmps-hybrid-potentials.pdf">PDF</a>
-              <a class="pub-link" href="https://doi.org/10.1016/j.jmps.2026.106540">DOI</a>
-            </span>
-            <span class="pub-label co-first">Co-first author</span>
-          </span>
-        </li>
-
-        <li class="pub-item">
-          <span class="pub-number">2.</span>
-          <span class="pub-body">
-            <span class="authors">
-              W. Jiang<sup>#</sup>,
-              <span class="self">H. Bu</span><sup>#</sup>,
-              T. Liang<sup>#</sup>,
-              P. Ying, Z. Fan, J. Xu, W. Ouyang,
-            </span>
-            <span class="title">Accurate modeling of interfacial thermal transport in van der Waals heterostructures via hybrid machine learning and registry-dependent potentials,</span>
-            <span class="journal">J. Chem. Theory Comput.</span>,
-            2026, 22(9), 4699&ndash;4715.
-            <span class="pub-links">
-              <a class="pub-link" href="papers/jiang-2026-jctc-interfacial-thermal-transport.pdf">PDF</a>
-              <a class="pub-link" href="https://pubs.acs.org/doi/10.1021/acs.jctc.5c01950">Publisher</a>
-            </span>
-            <span class="pub-label co-first">Co-first author</span>
-          </span>
-        </li>
-
-        <li class="pub-item">
-          <span class="pub-number">3.</span>
-          <span class="pub-body">
-            <span class="authors">
-              K. Xu,
-              <span class="self">H. Bu</span>,
-              S. Pan, E. Lindgren, Y. Wu, Y. Wang, J. Liu, K. Song, B. Xu,
-              Y. Li, T. Hainer, L. Svensson, J. Wiktor, R. Zhao, H. Huang,
-              et al., P. Guan, P. Erhart, J. Sun, W. Ouyang, Y. Su, Z. Fan,
-            </span>
-            <span class="title">GPUMD 4.0: a high-performance molecular dynamics package for versatile materials simulations with machine-learned potentials,</span>
-            <span class="journal">MGE Advances</span>,
-            2025, 3(3), e70028.
-            <span class="pub-links">
-              <a class="pub-link" href="papers/xu-2025-mgea-gpumd-4.pdf">PDF</a>
-              <a class="pub-link" href="https://doi.org/10.1002/mgea.70028">DOI</a>
-            </span>
-            <span class="pub-label software">Software</span>
-          </span>
-        </li>
-
-        <li class="pub-item">
-          <span class="pub-number">4.</span>
-          <span class="pub-body">
-            <span class="authors">
-              W. Jiang,
-              <span class="self">H. Bu</span>,
-              B. Wu, W. Ouyang,
-            </span>
-            <span class="title">Chirality-dependent strain modulation of thermal conductivity in double-walled molybdenum disulfide nanotubes,</span>
-            <span class="journal">Int. Commun. Heat Mass Transfer</span>,
-            2026, 170, 109935.
-            <span class="pub-links">
-              <a class="pub-link" href="papers/jiang-2026-ichmt-mos2-nanotubes.pdf">PDF</a>
-              <a class="pub-link" href="https://doi.org/10.1016/j.icheatmasstransfer.2025.109935">DOI</a>
-            </span>
-            <span class="pub-label topic">Thermal transport</span>
-          </span>
-        </li>
-
-        <li class="pub-item">
-          <span class="pub-number">5.</span>
-          <span class="pub-body">
-            <span class="authors">
-              W. Jiang, T. Liang,
-              <span class="self">H. Bu</span>,
-              J. Xu, W. Ouyang,
-            </span>
-            <span class="title">Moir&eacute;-driven interfacial thermal transport in twisted transition metal dichalcogenides,</span>
-            <span class="journal">ACS Nano</span>,
-            2025, 19(17), 16287&ndash;16296.
-            <span class="pub-links">
-              <a class="pub-link" href="papers/jiang-2025-acsnano-moire-thermal-transport.pdf">PDF</a>
-              <a class="pub-link" href="https://pubs.acs.org/doi/abs/10.1021/acsnano.4c12148">Publisher</a>
-            </span>
-            <span class="pub-label topic">Thermal transport</span>
-          </span>
-        </li>
-
-        <li class="pub-item">
-          <span class="pub-number">6.</span>
-          <span class="pub-body">
-            <span class="authors">
-              T. Liang<sup>#</sup>,
-              W. Jiang<sup>#</sup>,
-              K. Xu,
-              <span class="self">H. Bu</span>,
-              Z. Fan, W. Ouyang, J. Xu,
-            </span>
-            <span class="title">PYSED: A tool for extracting kinetic-energy-weighted phonon dispersion and lifetime from molecular dynamics simulations,</span>
-            <span class="journal">J. Appl. Phys.</span>,
-            2025, 138(7), 075101.
-            <span class="pub-links">
-              <a class="pub-link" href="papers/liang-2025-jap-pysed.pdf">PDF</a>
-              <a class="pub-link" href="https://doi.org/10.1063/5.0278798">DOI</a>
-            </span>
-            <span class="pub-label software">Software</span>
-          </span>
-        </li>
-
-      </ol>
-
-      <!-- Patents & Software Copyrights -->
-      <h3 class="subsection-heading-rule">Patents &amp; Software Copyrights</h3>
-
-      <ul class="patent-list">
-        <li class="patent-item">
-          Z. Liu, W. Ouyang, H. Bu,
-          High-performance software for object matching and tracking based on
-          temporal image feature analysis,
-          <span class="patent-id">2023SR0562225</span>,
-          National Copyright Administration of China, May 2023.
-        </li>
-        <li class="patent-item">
-          W. Ouyang, H. Bu,
-          Efficient color-feature-based software for rapid thickness
-          measurement of two-dimensional materials,
-          <span class="patent-id">2023SR1348265</span>,
-          National Copyright Administration of China, Oct. 2023.
-        </li>
-        <li class="patent-item">
-          W. Ouyang, H. Yang, W. Jiang, H. Bu,
-          Computational method and device for force-field simulations of van
-          der Waals heterostructures,
-          <span class="patent-id">CN120087210A</span>,
-          China National Intellectual Property Administration, Jun. 2025.
-        </li>
-      </ul>
-
-    </div>
-  </section>
-
-  <!-- =================================================================
-       Experience — Clean, not resume-like
-       ================================================================= -->
-  <section class="section" id="experience">
-    <div class="container-narrow">
-      <h2 class="section-title">Experience</h2>
-
-      <!-- Education -->
-      <div class="exp-block">
-        <h3>Education</h3>
-        <ul class="edu-list">
-          <li>
-            <span class="edu-degree">M.S. in Solid Mechanics</span>
-            <span class="edu-school">Wuhan University</span>
-            <span class="edu-date">Sep. 2023 – Jun. 2026</span>
-          </li>
-          <li>
-            <span class="edu-degree">B.Eng. in Engineering Mechanics</span>
-            <span class="edu-school">Wuhan University</span>
-            <span class="edu-date">Sep. 2019 – Jun. 2023</span>
-          </li>
-        </ul>
-        <div class="honors-block">
-          <h4 class="honors-heading">Selected Honors</h4>
-          <ul class="exp-list">
-            <li>Wuhan University Second-Class Scholarship, 2021</li>
-            <li>Wuhan University Outstanding Student Award, 2021</li>
-            <li>Provincial Second Prize, National College Students&rsquo; Mathematics Competition, 2020</li>
-          </ul>
-        </div>
-      </div>
-
-      <hr>
-
-      <!-- Work -->
-      <div class="exp-block">
-        <h3>Work</h3>
-        <div class="exp-meta-row">
-          <span class="exp-institution">YUSUR Technology Co., Ltd.</span>
-          <span class="exp-date">Mar. 2023 – Jun. 2023</span>
-        </div>
-        <p class="exp-role">C++ Software Engineer Intern, Wuhan</p>
-        <ul class="exp-list">
-          <li>Implemented host-to-card QDMA transfer modules in QEMU, including descriptor packaging, DMA execution, status-queue management, and packet validation.</li>
-          <li>Built Docker-based development environments and debugged the open-nic driver on a hardware simulator.</li>
-          <li>Collaborated on coding standards and version-control workflows using GitLab.</li>
-          <li>Prepared application documentation and contributed to software copyright and patent materials.</li>
-        </ul>
-      </div>
-
-      <hr>
-
-      <!-- Skills -->
-      <div class="skills-block">
-        <div class="skills-row">
-          <span class="skills-label">Languages</span>
-          <div class="skills-tags">
-            <span class="skill-tag">C/C++</span>
-            <span class="skill-tag">CUDA C++</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">MATLAB</span>
-            <span class="skill-tag">Fortran</span>
+        </article>
+        <article class="stop modeling" id="scale-modeling">
+          <div class="visual"><img src="assets/photos/backlit.webp" decoding="async" alt="Backlit portrait · KUI" data-alt="逆光侧影 · KUI"></div>
+          <div class="scene-copy">
+            <div class="coordinate"><b>m</b><small>10⁰ m</small><span data-zh="模特">Modeling</span></div>
+            <h3><span data-zh="镜头前的我">In front of the camera</span></h3>
+            <p><span data-zh="工作之外，我也做兼职模特。这张照片里，光只落在侧脸的轮廓上，剩下的都留给了影子。">I model part-time. In this portrait, the light catches just the edge of my face. The rest is almost entirely in shadow.</span></p>
+            <a class="text-link" href="modeling.html"><span data-zh="看模特作品">Portraits and modeling</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
-        </div>
-        <div class="skills-row">
-          <span class="skills-label">Tools</span>
-          <div class="skills-tags">
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">GDB</span>
-            <span class="skill-tag">CUDA-GDB</span>
-            <span class="skill-tag">Make</span>
-            <span class="skill-tag">NVIDIA Nsight Compute</span>
-            <span class="skill-tag">Vim</span>
-            <span class="skill-tag">SLURM</span>
+        </article>
+        <article class="stop travel" id="scale-travel">
+          <div class="visual"><div class="travel-map map-film"></div><noscript><img src="assets/photos/summits.webp" decoding="async" alt="Mountain peaks" data-alt="山峰"></noscript></div>
+          <div class="scene-copy">
+            <div class="coordinate"><b>km</b><small>10³ m</small><span data-zh="旅行">Travel</span></div>
+            <h3><span data-zh="走过的地方">Where I’ve been</span></h3>
+            <p><span data-zh="从武汉的江边到华山的山脊，地图上记着一些我走过的地方。小八也跟着去了柳州和遵义。">A few favourite stops, from the Yangtze in Wuhan to the ridges of Mount Hua. My smallest travel companion has made it to Liuzhou and Zunyi, too.</span></p>
+            <a class="text-link" href="travel.html"><span data-zh="地图与旅行照片">Map and travel photos</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
           </div>
-        </div>
-        <div class="skills-row">
-          <span class="skills-label">Sci. Software</span>
-          <div class="skills-tags">
-            <span class="skill-tag">GPUMD</span>
-            <span class="skill-tag">LAMMPS</span>
-            <span class="skill-tag">VASP</span>
-            <span class="skill-tag">OVITO</span>
-            <span class="skill-tag">Adobe Illustrator</span>
-          </div>
-        </div>
+        </article>
       </div>
-
-    </div>
-  </section>
-
-  <!-- =================================================================
-       CV
-       ================================================================= -->
-  <section class="section cv-section" id="cv">
-    <div class="container-narrow">
-      <h2 class="section-title">CV</h2>
-      <p class="cv-note">
-        A full curriculum vitae is available for download, covering education,
-        publications, software development, and technical skills.
-      </p>
-      <a class="cv-download" href="cv/CV.pdf">Download CV (PDF)</a>
-    </div>
-  </section>
-
-  <!-- =================================================================
-       Contact — Grid layout
-       ================================================================= -->
-  <section class="section" id="contact">
-    <div class="container-narrow">
-      <h2 class="section-title">Contact</h2>
-      <div class="contact-grid">
-        <div class="contact-item">
-          <strong>Email</strong>
-          <a href="mailto:hekai_bu@whu.edu.cn">hekai_bu@whu.edu.cn</a>
-        </div>
-        <div class="contact-item">
-          <strong>Location</strong>
-          Wuhan, China
-        </div>
-        <div class="contact-item">
-          <strong>GitHub</strong>
-          <a href="https://github.com/BBBuZHIDAO">github.com/BBBuZHIDAO</a>
-        </div>
-        <div class="contact-item">
-          <strong>Google Scholar</strong>
-          <a href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&hl=en">Google Scholar</a>
-        </div>
+      <div class="instrument">
+        <span class="guide"><svg aria-hidden="true" class="icon "><use href="#down"/></svg><span data-zh="向下滚动，或左右拖动刻度">Scroll or drag the scale</span></span>
+        <a class="skip-tour" href="#featured"><span data-zh="代表作">Selected work</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a>
       </div>
     </div>
   </section>
-
-  <!-- =================================================================
-       Footer
-       ================================================================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Hekai Bu — Wuhan University</p>
+  <section class="featured chapter wrap" id="featured">
+    <div class="section-head">
+      <h2><span data-zh="代表作">Selected work</span></h2>
+      <div class="work-links"><a class="text-link" href="research.html#citations"><span data-zh="引用趋势">Citations</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a><a class="text-link" href="research.html#publications"><span data-zh="全部论文">All publications</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></div>
     </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script src="assets/js/main.js"></script>
-
+    <div class="features">
+      <article>
+        <a class="plate-art wpe" href="https://arxiv.org/abs/2610.17366" target="_blank" rel="noopener" aria-label="WPE"><strong><span data-zh="1.09 亿">109M</span></strong><span data-zh="原子步 / 秒">atom-steps / s</span></a>
+        <div class="kicker">WPE <span>·</span> <span data-zh="第一作者">First author</span></div>
+        <h3><a href="https://arxiv.org/abs/2610.17366" target="_blank" rel="noopener"><span data-zh="Wisevolve Potential Engine">Wisevolve Potential Engine</span></a></h3>
+        <p><span data-zh="GPU 分子动力学。图中是单张 RTX 5090 上 106 个 NEP 任务的中位吞吐量。">Molecular dynamics on a GPU. The median across 106 NEP workloads on one RTX 5090.</span></p>
+        <div class="links"><a href="https://arxiv.org/abs/2610.17366" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/Wisevolve/Wisevolve-Potential-Engine" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
+      </article>
+      <article>
+        <a class="plate-art wpt" href="https://arxiv.org/abs/2612.21088" target="_blank" rel="noopener" aria-label="WPT"><strong>37.6 <span data-zh="分钟">min</span></strong><span data-zh="100 轮训练">100 epochs</span></a>
+        <div class="kicker">WPT <span>·</span> <span data-zh="第一作者">First author</span></div>
+        <h3><a href="https://arxiv.org/abs/2612.21088" target="_blank" rel="noopener"><span data-zh="Wisevolve Potential Trainer">Wisevolve Potential Trainer</span></a></h3>
+        <p><span data-zh="在单张 RTX 5090 上，用 NEP89 的 537,641 个构型训练原子间势。">Training an interatomic potential on 537,641 NEP89 structures using one RTX 5090.</span></p>
+        <div class="links"><a href="https://arxiv.org/abs/2612.21088" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/Wisevolve/Wisevolve-Potential-Trainer" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
+      </article>
+      <article>
+        <a class="plate-art jmps" href="https://doi.org/10.1016/j.jmps.2026.106540" target="_blank" rel="noopener" aria-label="JMPS"><img src="assets/forces-jmps.svg" alt="Interactions within and between layers" data-alt="层内与层间相互作用示意图"></a>
+        <div class="kicker">JMPS <span>·</span> <span data-zh="共同第一作者">Co-first author</span></div>
+        <h3><a href="https://doi.org/10.1016/j.jmps.2026.106540" target="_blank" rel="noopener"><span data-zh="层内与层间的相互作用">Forces within and between layers</span></a></h3>
+        <p><span data-zh="用机器学习势计算同一层内的成键作用，用独立的物理模型处理层与层之间的力。">A machine-learned potential for bonds within a sheet and a separate physical model for forces across the gap.</span></p>
+        <div class="links"><a href="https://doi.org/10.1016/j.jmps.2026.106540" class="text-link" target="_blank" rel="noopener"><span data-zh="论文">Paper</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2504.12985" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
+      </article>
+      <article>
+        <a class="plate-art jctc" href="https://doi.org/10.1021/acs.jctc.5c01950" target="_blank" rel="noopener" aria-label="JCTC"><img src="assets/heat-jctc.svg" alt="Heat flow between two layers" data-alt="热从一层传到另一层"></a>
+        <div class="kicker">JCTC <span>·</span> <span data-zh="共同第一作者">Co-first author</span></div>
+        <h3><a href="https://doi.org/10.1021/acs.jctc.5c01950" target="_blank" rel="noopener"><span data-zh="跨界面的热输运">Heat across an interface</span></a></h3>
+        <p><span data-zh="研究热如何穿过范德华界面。我在 GPUMD 和 LAMMPS 中实现了这套混合势。">How heat travels between two atomically thin sheets. I implemented the hybrid potential in GPUMD and LAMMPS.</span></p>
+        <div class="links"><a href="https://doi.org/10.1021/acs.jctc.5c01950" class="text-link" target="_blank" rel="noopener"><span data-zh="论文">Paper</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2505.00376" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
+      </article>
+    </div>
+  </section>
+  <section class="glimpses chapter wrap">
+    <div class="section-head">
+      <h2><span data-zh="工作之外">After hours</span></h2>
+      <a class="text-link" href="about.html"><span data-zh="关于我">About me</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+    </div>
+    <div class="frames">
+      <a href="cooking.html"><div><img src="assets/photos/braise-sm.webp" decoding="async" alt="Home cooking" data-alt="家常菜"></div><span data-zh="我的小炒">From my kitchen</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+      <a href="modeling.html"><div><img src="assets/photos/bouquet-sm.webp" decoding="async" alt="Portrait under the lights" data-alt="灯下捧花"></div><span data-zh="灯光下">Under the lights</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+      <a href="travel.html"><div><img src="assets/photos/summits-sm.webp" decoding="async" alt="In the mountains" data-alt="山间行走"></div><span data-zh="群峰之间">Among the peaks</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <p><span data-zh="科研、软件开发或摄影合作">For research, software or photography collaborations</span></p>
+    <a class="mail" href="mailto:hekai_bu@whu.edu.cn">hekai_bu@whu.edu.cn <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
+    <div class="end"><span>© Hekai Bu</span><a href="#home"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a></div>
+  </div>
+</footer>
 </body>
 </html>

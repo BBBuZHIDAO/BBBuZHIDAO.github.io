@@ -1,0 +1,165 @@
+/* Self-contained travel atlas. The film uses the same georeferenced plane. */
+.travel-map {
+  --tm-accent:#bd432b;
+  --tm-ink:#252523;
+  --tm-rule:#d3d1c9;
+  --tm-ease:cubic-bezier(.2,.67,.26,1);
+  color:var(--tm-ink);
+  text-align:left;
+  font-weight:450;
+  text-transform:none;
+  letter-spacing:normal;
+  line-height:1.4;
+}
+.travel-map:not(.map-film){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(302px,27vw,420px);
+  gap:10px clamp(28px,4vw,64px);
+  margin-block:clamp(42px,5vw,86px);
+  align-items:stretch;
+}
+.travel-map.map-film{pointer-events:none}
+.tm-viewport{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  background:#e8e5de;
+  container-type:inline-size;
+  isolation:isolate;
+}
+.travel-map:not(.map-film) .tm-viewport{width:100%;aspect-ratio:1.32}
+.map-film .tm-viewport{width:100%;height:100%}
+.tm-earth,.tm-geometry{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.tm-earth{
+  background:#e8e5de url(travel-relief.webp) center / 100% 100% no-repeat;
+  transform-origin:0 0;
+  transition:transform .78s var(--tm-ease);
+}
+.tm-earth::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to right,#5c5a4c12 1px,transparent 1px) 0 0 / 19.23077% 100%,
+             linear-gradient(to bottom,#5c5a4c12 1px,transparent 1px) 0 7.142857% / 100% 29.41176%;
+}
+.tm-geometry{fill:none;pointer-events:none}
+.tm-line{stroke:#793a2c;stroke-width:1;stroke-linejoin:round}
+.tm-name,.tm-pin{position:absolute;display:block}
+.tm-name{
+  font:570 clamp(11px,1.9cqw,19px)/1.12 Inter,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#302923;
+  text-shadow:0 0 3px #faf8f0,0 0 6px #faf8f0,0 0 10px #faf8f0;
+  white-space:nowrap;
+  padding:.48em .38em;
+  z-index:2;
+}
+.tm-east{transform:translate(0,-50%)}
+.tm-west{transform:translate(-100%,-50%)}
+.tm-pin{
+  width:clamp(6px,1.04cqw,11px);aspect-ratio:1;
+  background:var(--tm-accent);
+  box-shadow:0 0 0 1.4px #faf8f0;
+  transform:translate(-50%,-50%);
+  border-radius:50%;z-index:1;
+  transition:transform .64s var(--tm-ease),box-shadow .24s;
+}
+.tm-pin::before{content:"";position:absolute;inset:-60%;border-radius:50%}
+.tm-pin.tm-wuhan::after,.tm-current::after{
+  content:"";position:absolute;inset:-70%;border-radius:50%;border:1px solid #bc372490;
+}
+.tm-name,.tm-geometry{transition:opacity .26s}
+.travel-map:not(.map-film) .tm-pin{cursor:pointer}
+.tm-focus{
+  position:absolute;
+  transform:translate(-50%,calc(-100% - 30px));
+  pointer-events:none;
+  white-space:nowrap;
+  font:550 clamp(14px,2.6cqw,22px)/1.2 Inter,"Microsoft YaHei",sans-serif;
+  text-shadow:0 0 6px #faf8f0,0 0 11px #faf8f0;
+  opacity:0;
+}
+.tm-detail .tm-viewport:not(.tm-moving) .tm-focus{opacity:1;transition:opacity .22s}
+.tm-detail .tm-name,.tm-detail .tm-geometry{opacity:0;pointer-events:none}
+.tm-detail .tm-pin{transform:translate(-50%,-50%) scale(.35)}
+.tm-detail .tm-pin:not(.tm-current){opacity:.6}
+.tm-detail .tm-pin:not(.tm-current)::after{display:none}
+.tm-detail .tm-current {
+  z-index:3;
+  transform:translate(-50%,-50%) scale(.55);
+}
+.tm-detail .tm-current::after{border-width:1px}
+.tm-detail .tm-current::before{inset:-135%;border:1px solid #bc372451}
+.tm-current{box-shadow:0 0 0 1.5px #fff}
+.tm-north{
+  position:absolute;right:3.3%;top:4%;z-index:2;
+  display:grid;gap:5px;justify-items:center;
+  font:500 12px var(--mono,monospace);pointer-events:none;
+}
+.tm-north:after{
+  content:"";width:10px;height:21px;
+  background:linear-gradient(90deg,#252523 50%,#25252377 50%);
+  clip-path:polygon(50% 0,100% 100%,50% 80%,0 100%);
+}
+.tm-rail{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-top:1px solid var(--tm-rule);
+  border-bottom:1px solid var(--tm-rule);
+  padding-top:clamp(18px,2.25vw,38px);
+}
+.tm-meta{display:flex;align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:1.8em}
+.tm-region{
+  font:500 12px/1.4 var(--mono,monospace);color:var(--tm-accent);
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.tm-place{
+  font:italic 380 clamp(36px,3.5vw,65px)/1.08 var(--serif,Georgia,serif);
+  letter-spacing:-.035em;color:#22211f;
+}
+:lang(zh-CN) .tm-place{font:480 clamp(26px,2.8vw,46px)/1.25 Inter,"Microsoft YaHei",sans-serif;letter-spacing:.01em}
+.tm-data{font:400 14px/1.5 Inter,"Microsoft YaHei",sans-serif;letter-spacing:-.02em;color:#62605c}
+.tm-back{
+  position:absolute;right:0;top:clamp(18px,2.25vw,38px);
+  font-size:13px;color:var(--tm-ink);border-bottom:1px solid;
+}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:1.3em;flex:1;max-height:460px}
+.tm-pick{
+  display:flex;align-items:center;gap:.82em;padding:0;
+  min-height:44px;border-top:1px solid var(--tm-rule);text-align:left;
+  font:480 clamp(14px,1.1vw,18px)/1.3 Inter,"Microsoft YaHei",sans-serif;letter-spacing:-.02em;
+}
+.tm-count{font:normal 12px var(--mono,monospace);color:#77726a}
+.tm-pick[aria-pressed=true] .tm-count,.tm-pick[aria-pressed=true],.tm-pick:hover,.tm-back:hover,.tm-name:hover,.tm-credit:hover{color:var(--tm-accent)}
+.tm-name:hover + .tm-pin,.tm-pin:hover{box-shadow:0 0 0 2px #faf8f0,0 0 0 8px #bd432b33}
+.tm-credit{grid-column:1;font:400 12px/1.4 Inter,"Microsoft YaHei",sans-serif;color:#686660;justify-self:start}
+@media(max-width:1150px){
+  .travel-map:not(.map-film){grid-template-columns:minmax(0,1fr) 285px;column-gap:2.8vw}
+  .tm-meta{gap:6px;margin-bottom:1em}
+  .tm-grid{column-gap:.7em}
+  .tm-pick{gap:.62em;min-height:42px}
+}
+@media(max-width:920px){
+  .travel-map:not(.map-film){grid-template-columns:1fr}
+  .tm-rail{grid-row:3;border-top:0;padding-top:1em}
+  .tm-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+  .tm-grid{grid-template-columns:repeat(2,1fr)}
+  .tm-north{font-size:10px}
+  .tm-north:after{height:14px;width:8px}
+  .travel-map:not(.map-film) .tm-viewport{aspect-ratio:1.08}
+}
+@container(max-width:480px){
+  .tm-name{font-size:clamp(8.6px,2.65cqw,12px);padding:.4em .26em}
+  .tm-pin{width:5px;box-shadow:0 0 0 1px #faf8f0}
+  .tm-line{stroke-width:.75}
+}
+@media(prefers-reduced-motion:reduce){
+  .tm-earth,.tm-name,.tm-geometry,.tm-pin{transition:none}
+}

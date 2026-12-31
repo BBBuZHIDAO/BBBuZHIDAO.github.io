@@ -1,0 +1,30 @@
+Travel atlas · data and attribution
+
+Terrain
+Natural Earth, Gray Earth with Shaded Relief, Hypsography, Ocean Bottom, and Drainages.
+1:10m, medium resolution, 3.2.0. Public domain.
+https://www.naturalearthdata.com/downloads/10m-raster-data/10m-gray-earth/
+https://www.naturalearthdata.com/about/terms-of-use/
+https://naturalearth.s3.amazonaws.com/10m_raster/GRAY_LR_SR_OB_DR.zip
+
+Regional WGS84 grid in geographic coordinates. West 90° E, east 142° E,
+south 18° N, north 52° N. The local WebP is a terrain rendering of the grid.
+No administrative boundaries, route lines, or private location history.
+
+Place list supplied by Hekai Bu. The approximate locations of city centres,
+mountains and Pingtan County come from the geographic coordinate fields at
+the pages below. Markers describe places, not actual trip routes, dates or
+precise personal positions.
+
+https://en.wikipedia.org/wiki/Wuhan
+https://en.wikipedia.org/wiki/Mount_Tai
+https://en.wikipedia.org/wiki/Mount_Song
+https://en.wikipedia.org/wiki/Mount_Hua
+https://en.wikipedia.org/wiki/Pingtan_County
+https://en.wikipedia.org/wiki/Lanzhou
+https://en.wikipedia.org/wiki/Mount_Lu
+https://en.wikipedia.org/wiki/Jiujiang
+https://en.wikipedia.org/wiki/Harbin
+https://en.wikipedia.org/wiki/Liuzhou
+https://en.wikipedia.org/wiki/Zunyi
+https://en.wikipedia.org/wiki/Changsha

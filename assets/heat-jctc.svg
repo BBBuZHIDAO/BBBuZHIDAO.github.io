@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 134" role="img" aria-labelledby="t d">
+  <title id="t">Cross-plane heat flow in a layered dichalcogenide</title>
+  <desc id="d">Side view of two chalcogen–metal–chalcogen sheets. Three arrows show net heat transfer from the warm sheet to the cooler sheet.</desc>
+  <defs>
+    <g id="layer">
+      <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-opacity=".75" d="M33.5 -12L47 0L33.5 12M60.5 -12L47 0L60.5 12M60.5 -12L74 0L60.5 12M87.5 -12L74 0L87.5 12M87.5 -12L101 0L87.5 12M114.5 -12L101 0L114.5 12M114.5 -12L128 0L114.5 12M141.5 -12L128 0L141.5 12M141.5 -12L155 0L141.5 12M168.5 -12L155 0L168.5 12M168.5 -12L182 0L168.5 12M195.5 -12L182 0L195.5 12M195.5 -12L209 0L195.5 12M222.5 -12L209 0L222.5 12"/>
+      <g fill="currentColor"><circle cx="33.5" cy="-12" r="3.55"/><circle cx="33.5" cy="12" r="3.55"/><circle cx="60.5" cy="-12" r="3.55"/><circle cx="60.5" cy="12" r="3.55"/><circle cx="87.5" cy="-12" r="3.55"/><circle cx="87.5" cy="12" r="3.55"/><circle cx="114.5" cy="-12" r="3.55"/><circle cx="114.5" cy="12" r="3.55"/><circle cx="141.5" cy="-12" r="3.55"/><circle cx="141.5" cy="12" r="3.55"/><circle cx="168.5" cy="-12" r="3.55"/><circle cx="168.5" cy="12" r="3.55"/><circle cx="195.5" cy="-12" r="3.55"/><circle cx="195.5" cy="12" r="3.55"/><circle cx="222.5" cy="-12" r="3.55"/><circle cx="222.5" cy="12" r="3.55"/></g>
+      <g fill="currentColor" stroke="#f9f7f3" stroke-width=".9"><circle cx="47" r="5.85"/><circle cx="74" r="5.85"/><circle cx="101" r="5.85"/><circle cx="128" r="5.85"/><circle cx="155" r="5.85"/><circle cx="182" r="5.85"/><circle cx="209" r="5.85"/></g>
+    </g>
+    <linearGradient id="flow" x1="0" y1="44" x2="0" y2="89" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d2592f"/>
+      <stop offset=".55" stop-color="#896858"/>
+      <stop offset="1" stop-color="#52738e"/>
+    </linearGradient>
+    <g id="q" stroke="url(#flow)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+      <path d="M0 45 C-9 52 9 56 0 63 S0 74 0 80 V88 M-6 82 L0 88 L6 82"/>
+    </g>
+  </defs>
+  <use href="#layer" color="#c2542e" transform="translate(0 24)"/>
+  <use href="#layer" color="#547592" transform="translate(0 110)"/>
+  <use href="#q" x="74"/>
+  <use href="#q" x="128"/>
+  <use href="#q" x="182"/>
+</svg>
