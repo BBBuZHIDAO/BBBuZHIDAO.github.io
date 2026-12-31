@@ -4,6 +4,7 @@
 const section = document.querySelector('#scales');
 const lens = section.querySelector('.lens');
 const canvas = lens.querySelector('canvas');
+const stack = canvas.parentElement;
 const chapters = Array.from(section.querySelectorAll('.stop'));
 const dial = section.querySelector('.journey-scale');
 const ticks = Array.from(dial.querySelectorAll('a'));
@@ -20,7 +21,9 @@ const smooth = (from,to,x) => {
 // Project both sheets with one continuous camera, from a bond to the interface.
 function makeCrystal(canvas) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
+  const overlay=stack.querySelector('.flux');
+  const flux=overlay.getContext('2d');
+  if (!ctx || !flux) return null;
   const edge = new Set(), sites = [], bonds = [], ids = new Map();
   const ring = 5;
   for (let row=-ring;row<=ring;row++) {
@@ -87,11 +90,12 @@ function makeCrystal(canvas) {
   brush.fillStyle=gradient; brush.fillRect(0,0,8,64);
 
   const coords=sites.map(()=>({}));
-  let w=0,h=0;
+  let w=0,h=0,density=1;
   const resize=()=>{
     const dpr=Math.min(2,devicePixelRatio,2200/canvas.clientWidth);
-    w=canvas.width=Math.round(canvas.clientWidth*dpr);
-    h=canvas.height=Math.round(canvas.clientHeight*dpr);
+    density=dpr;
+    w=overlay.width=canvas.width=Math.round(canvas.clientWidth*dpr);
+    h=overlay.height=canvas.height=Math.round(canvas.clientHeight*dpr);
   };
   const left=sites.findIndex(a=>Math.hypot(a.x-1,a.y)<.001);
   const right=sites.findIndex(a=>Math.hypot(a.x-2,a.y)<.001);
@@ -134,42 +138,90 @@ function makeCrystal(canvas) {
     }
     ctx.restore();
   }
-  // Cross-plane heat current, schematic only. Anchor both endpoints to
-  // the same projected plane heights used to render the atoms.
-  function heat(p, pitch, separation, focal, distance) {
-    const alpha=smooth(.57,.88,p)*(1-smooth(1.21,1.49,p));
-    if(alpha<=0)return;
-    const top=separation*Math.sin(pitch)*focal/(distance-separation*Math.cos(pitch));
-    const bottom=separation*Math.sin(pitch)*focal/(distance+separation*Math.cos(pitch));
-    const y1=h/2-top*.78, y2=h/2+bottom*.77;
-    const k=Math.min((y2-y1)/34,1.35*w/canvas.clientWidth);
-    const gradient=ctx.createLinearGradient(0,y1,0,y2);
-    gradient.addColorStop(0,'#ffc08e');
-    gradient.addColorStop(.46,'#fff3d9');
-    gradient.addColorStop(1,'#91ddff');
-    ctx.save();
-    ctx.globalAlpha=alpha;
-    ctx.lineJoin=ctx.lineCap='round';
-    for(const offset of [-3.7,0,3.7]){
-      const x=w/2+offset*focal/distance;
-      ctx.beginPath();
-      ctx.moveTo(x,y1);ctx.lineTo(x,y2);
-      ctx.moveTo(x-6*k,y2-8*k);ctx.lineTo(x,y2);ctx.lineTo(x+6*k,y2-8*k);
-      ctx.lineWidth=5.8*k;ctx.strokeStyle='#0f161cdb';ctx.stroke();
-      ctx.lineWidth=2.9*k;ctx.strokeStyle=gradient;ctx.stroke();
+  // Bound the flow by the facing silhouettes. Even the arrowheads, with
+  // their full stroke width, must stay in the gap as the layers rotate.
+  const lanes=[-3.6,0,3.6].map(offset=>({offset}));
+  function measureGap(layer,unit){
+    for(const lane of lanes){
+      lane.x=w*.5+lane.offset*unit;
+      // Include the neighbouring bond endpoints as well as the whole wave.
+      // Taper the envelope outside that strip to keep it continuous on scroll.
+      let edge=-Infinity;
+      const sign=layer?-1:1;
+      for(const point of coords){
+        if(point.clip)continue;
+        const beyond=Math.max(0,Math.abs(point.x-lane.x)-point.r-1.85*unit);
+        edge=Math.max(edge,sign*point.y+point.r-beyond*.56);
+      }
+      if(layer)lane.bottom=-edge;
+      else lane.top=edge;
     }
-    ctx.restore();
+  }
+
+  // Only the transparent overlay repaints when the camera is at rest.
+  let pulse=0, last=0, intensity=0;
+  function waves(now){
+    pulse=0;
+    if(!intensity || !ready || document.hidden || scrollY<start-stride || scrollY>finish)return;
+    pulse=requestAnimationFrame(waves);
+    if(now-last<32)return;
+    last=now;
+    const g=flux;
+    g.clearRect(0,0,w,h);
+    g.lineCap=g.lineJoin='round';
+    lanes.forEach(({x,top,bottom},i)=>{
+      const gap=bottom-top;
+      const margin=Math.max(3.5*density,gap*.105);
+      const length=gap-2*margin;
+      if(length<17*density)return;
+      const u=Math.min(length/34,1.28*density);
+      const head=5.9*u;
+      const span=length-head;
+      const amp=Math.min(6.2*u,span*.115);
+      g.save();
+      g.globalAlpha=intensity*smooth(17,29,length/density);
+      g.translate(x,top+margin);
+      const fill=g.createLinearGradient(0,0,0,length);
+      fill.addColorStop(0,'#ffae6d');
+      fill.addColorStop(.43,'#ffe1af');
+      fill.addColorStop(.65,'#f0f5df');
+      fill.addColorStop(1,'#86d5ff');
+      g.beginPath();
+      g.moveTo(0,0);
+      for(let n=1;n<=64;n++){
+        const t=n/64, envelope=smooth(0,.19,t)*(1-smooth(.81,1,t));
+        const offset=amp*envelope*Math.sin(t*3.8*Math.PI-now*.00255+i*.52);
+        g.lineTo(offset,t*span);
+      }
+      g.lineTo(0,length);
+      g.moveTo(-4.4*u,span);g.lineTo(0,length);g.lineTo(4.4*u,span);
+      g.lineWidth=Math.min(2.24*u,Math.max(1.6*density,length*.047));
+      g.strokeStyle=fill;
+      g.stroke();
+      g.restore();
+    });
+  }
+  function transport(p){
+    intensity=smooth(.63,.91,p)*(1-smooth(1.14,1.47,p));
+    if(pulse)cancelAnimationFrame(pulse);
+    pulse=0;
+    if(!intensity||!lanes.some(l=>l.bottom-l.top>=24*density)){
+      flux.clearRect(0,0,w,h);
+      return;
+    }
+    last=-Infinity;
+    waves(performance.now());
   }
   function draw(p) {
     const far=smooth(.02,1.04,p);
-    const overhead=smooth(1.06,1.60,p);
+    const overhead=smooth(1.04,1.86,p);
     const midX=w*.50,midY=h*.50;
     const extent=Math.min(w*.96,h*1.34);
     const heatView=smooth(.36,.96,p);
-    const pitch=.74+.43*far+.173*heatView-.38*overhead;
-    const separation=1.24+.85*heatView;
+    const pitch=.74+.43*far+.219*heatView-.67*overhead;
+    const separation=1.24+1.88*heatView;
     const sp=Math.sin(pitch), cp=Math.cos(pitch);
-    const distance=4.34*Math.pow(11.7,far)*Math.pow(1.48,overhead);
+    const distance=4.34*Math.pow(11.7,far)*Math.pow(2.33,overhead);
     const focal=extent*2.37;
     const focusX=1.5*(1-far);
     ctx.clearRect(0,0,w,h);
@@ -188,6 +240,7 @@ function makeCrystal(canvas) {
         pt.r=f*(layer ? 0.206:sites[i].kind ? 0.223:.276);
         pt.clip=distance-depth<.5;
       }
+      if(p>.60&&p<1.48)measureGap(layer,focal/distance);
       // Only project bonds that actually intersect the viewport.
       ctx.globalAlpha=layer ? 0.48:.94;
       for(const [i,j] of bonds) {
@@ -214,9 +267,9 @@ function makeCrystal(canvas) {
       ctx.globalAlpha=1;
     }
     forces(p);
-    heat(p,pitch,separation,focal,distance);
+    transport(p);
   }
-  return {resize,draw};
+  return {resize,draw,stop:()=>{if(intensity)transport(0)}};
 }
 
 const pin = document.createElement('i');
@@ -236,17 +289,23 @@ const copies=chapters.map(el=>el.querySelector('.scene-copy'));
 const dishes=section.querySelector('.dishes');
 const portrait=visuals[3].querySelector('img');
 const earth=visuals[4].querySelector('.tm-earth');
-const labels=visuals[4].querySelectorAll('.places-group');
+const labels=visuals[4].querySelectorAll('.places-group,.tm-sources');
 let crystal, ready=false, stride=1, start=0, finish=0, active=-1;
 let target=0, rendered=NaN, raf=0, previousTime=0;
 const zoom=(el,scale)=>{if(el)el.style.transform='scale('+scale.toFixed(4)+')'};
 
-// Two frames slide apart about their centres. The gap is zero at each
-// waypoint. This avoids a double exposure when scrolling very slowly.
-function frame(el,arrival,departure){
-  const t=arrival-departure, edge=Math.abs(t);
-  el.style.translate=(50*t)+'% 0';
-  el.style.clipPath=edge>0?'inset(0 calc('+(50*edge)+'% + '+(edge*(1-edge)*14)+'px))':'none';
+// The view recedes around a shared optical centre. Let the next layer
+// come into focus from the periphery, with no horizontal cuts or slides.
+function depth(el,t){
+  const changing=t>0&&t<1;
+  const shape=changing
+    ? 'radial-gradient(ellipse farthest-corner at 50% 49%,#000 '+(104-143*t)+'%,transparent '+(176-155*t)+'%)'
+    : 'none';
+  el.style.maskImage=shape;
+  el.style.webkitMaskImage=shape;
+  el.style.opacity=1-smooth(.22,.94,t);
+  const blur=el===visuals[2]?Math.pow(smooth(.09,.77,t),1.55)*15:t*t*6;
+  el.style.filter=changing?'blur('+blur.toFixed(2)+'px)':'none';
 }
 function paint(raw){
   const p=Math.max(0,Math.min(4,raw));
@@ -262,31 +321,42 @@ function paint(raw){
   }
   dial.style.setProperty('--position', p*25+'%');
   const local=p-current;
-  const change=smooth(.36,.5,Math.abs(local));
-  copies[current].style.opacity=1-.18*change;
-  const out=smooth(1.30,1.70,p);
-  canvas.style.visibility=out===1?'hidden':'visible';
-  if(out<1){
-    crystal.draw(p);
-    frame(canvas,0,out);
-  }
+  const fade=smooth(.34,.52,Math.abs(local));
+  copies[current].style.opacity=1-.9*fade;
+  copies[current].style.translate=fade?'0 '+(-10*Math.sign(local)*fade)+'px':'none';
 
-  // The latter three scenes share the rhythm of zooming out, without
-  // making the subject of one picture a physical part of the next.
-  for(let i=2;i<=4;i++){
-    const delta=p-i, incoming=smooth(-.70,-.30,delta), outgoing=smooth(.30,.70,delta);
-    const v=visuals[i];
-    if(!incoming || outgoing===1){v.style.visibility='hidden';continue}
-    v.style.visibility='visible';
-    frame(v,1-incoming,outgoing);
-    if(i===2){
-      zoom(dishes,1+.61*(1-smooth(-.70,.05,delta))-.12*outgoing);
-    }else if(i===3){
-      zoom(portrait,1+.63*(1-smooth(-.69,.04,delta))-.13*outgoing);
+  const stages=[stack,visuals[2],visuals[3],visuals[4]];
+  const handoffs=[smooth(1.20,1.79,p),smooth(2.20,2.80,p),smooth(3.20,3.82,p)];
+  for(let i=0;i<4;i++){
+    const el=stages[i], arriving=i===0?1:handoffs[i-1], leaving=handoffs[i]||0;
+    const visible=arriving>0&&leaving<1;
+    el.style.visibility=visible?'visible':'hidden';
+    if(!visible){
+      if(i===0)crystal.stop();
+      continue;
+    }
+    depth(el,leaving);
+    if(i===0){
+      crystal.draw(p);
+    }else if(i===1){
+      // Begin with the hot wok filling the view, then reveal the table.
+      const pull=1-smooth(1.26,2.08,p);
+      const scale=Math.pow(3.55,pull)*(1-.085*smooth(.26,.93,leaving));
+      dishes.style.transform='translateX('+(21.5*pull+1.9*smooth(.26,.93,leaving))+'%) scale('+scale+')';
+      dishes.style.filter=pull>.08?'blur('+(pull*1.7).toFixed(2)+'px)':leaving?'brightness('+(1-.64*leaving)+')':'none';
+    }else if(i===2){
+      const pull=1-smooth(2.26,3.04,p);
+      const radius=120-117*smooth(.04,.95,leaving);
+      const crop=smooth(.035,.56,leaving);
+      const mask=crop?'radial-gradient(circle closest-side at 50% 42%,#000 '+((1-crop)*215+crop*Math.max(0,radius-35))+'%, transparent '+((1-crop)*240+crop*(radius+26))+'%)':'none';
+      portrait.style.maskImage=mask;
+      portrait.style.webkitMaskImage=mask;
+      portrait.style.transform='translateY('+(15*leaving)+'%) scale('+(Math.pow(4.65,pull)*(1-.68*leaving)).toFixed(4)+')';
+      portrait.style.filter=pull>.1?'blur('+(pull*1.5).toFixed(2)+'px)':'none';
     }else{
-      const progress=smooth(-.68,0,delta);
-      zoom(earth,Math.pow(3.05,1-progress));
-      for(const label of labels)label.style.opacity=smooth(-.44,-.09,delta);
+      const landscape=smooth(3.26,4,p);
+      zoom(earth,Math.pow(5.4,1-landscape));
+      for(const label of labels)label.style.opacity=smooth(.74,1,landscape);
     }
   }
 }
@@ -349,7 +419,8 @@ function configure(){
     measure();
     paint(0);
   }else{
-    [...copies,...visuals,dishes,portrait,canvas,...labels,section.querySelector('.guide')].forEach(el=>el.removeAttribute('style'));
+    crystal.stop();
+    [...copies,...visuals,dishes,portrait,stack,canvas,...labels,section.querySelector('.guide')].forEach(el=>el.removeAttribute('style'));
     if(earth)earth.style.removeProperty('transform');
     ticks.forEach(tick=>tick.removeAttribute('aria-current'));
   }
@@ -401,6 +472,7 @@ configure();
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',measure);
 window.addEventListener('pageshow',measure);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)measure()});
 motion.addEventListener('change',configure);
 document.fonts.ready.then(measure);
 if(window.ResizeObserver){

@@ -12,6 +12,7 @@
     ["harbin","Harbin","哈尔滨","Heilongjiang","黑龙江",126.6276177,45.7593633,23],
     ["jinzhou","Jinzhou","锦州","Liaoning","辽宁",121.1186159,41.1087113,21],
     ["beijing","Beijing","北京","Beijing","北京",116.3912972,39.9057136,11],
+    ["jinan","Jinan","济南","Shandong","山东",117.1138479,36.6519754,37],
     ["tai","Mount Tai","泰山","Shandong","山东",117.1032653,36.2570035,37],
     ["lanzhou","Lanzhou","兰州","Gansu","甘肃",103.8394984,36.0526223,62],
     ["luoyang","Luoyang","洛阳","Henan","河南",112.4477046,34.6196539,41],
@@ -36,7 +37,7 @@
   });
   const visited=new Set(locations.map(p=>p.code));
   const pictures=Array.from(document.querySelectorAll('.trip-grid [data-place]'));
-  const photoIds=new Set(film?["wuhan","shanghai","hua","song","lu","jiujiang","liuzhou","longhu","lanzhou","chengdu","sawu","luoyang","beijing","tai","wugong","jinzhou","harbin"]:pictures.map(p=>p.dataset.place));
+  const photoIds=new Set(film?["wuhan","shanghai","hua","song","lu","jiujiang","liuzhou","longhu","lanzhou","chengdu","sawu","luoyang","beijing","jinan","tai","wugong","jinzhou","harbin"]:pictures.map(p=>p.dataset.place));
   const get=id=>locations.find(p=>p.id===id);
   const name=p=>text(p.en,p.cn);
   const region=p=>text(p.region,p.local);
@@ -67,15 +68,21 @@
   // Only the captions move. The pin centres always stay at the projected locations.
   const group=svg(plane,'g',{class:'places-group'});
   const labelPosition={
-    harbin:[-20,0],beijing:[-20,-5],lanzhou:[-20,0],chengdu:[-33,30],
-    luoyang:[-36,-75],song:[33,23],jiujiang:[78,-8],lu:[85,34]
+    harbin:[-24,0],beijing:[-24,-5],lanzhou:[-24,0],chengdu:[-33,30],
+    jinan:[42,-38],tai:[42,10],luoyang:[-36,-75],song:[33,14],
+    jiujiang:[65,-8],lu:[74,38]
   };
+  if(!film)Object.assign(labelPosition,{
+    jinzhou:[22,-6],shanghai:[24,-5],wuhan:[-32,-20],shenzhen:[-33,42],
+    hua:[-26,10],sawu:[-23,-6],pingtan:[-36,25],liuzhou:[-35,24],
+    longhu:[86,44],wugong:[-42,39],zunyi:[-25,1],changsha:[-34,-24]
+  });
   for(const p of locations){
     p.hasPhoto=photoIds.has(p.id);
     p.pin=svg(group,'g',{class:'tm-pin'+(p.hasPhoto?' tm-photo':''),'data-id':p.id,transform:'translate('+p.x+' '+p.y+')'});
     const [lx,ly]=labelPosition[p.id]||[];
     if(lx){
-      if(Math.abs(lx)>30)svg(p.pin,'path',{class:'tm-leader',d:'M0 0L'+(lx-7*Math.sign(lx))+' '+ly});
+      if(Math.abs(lx)>30)p.leader=svg(p.pin,'path',{class:'tm-leader',d:'M0 0L'+(lx-7*Math.sign(lx))+' '+ly});
       p.label=svg(p.pin,'text',{class:'tm-label',x:lx,y:ly,dy:'.34em','text-anchor':lx<0?'end':'start'});
     }
     svg(p.pin,'circle',{r:18,class:'tm-hit'});
@@ -91,7 +98,7 @@
   const dismiss=()=>{menu.hidden=true;menu.replaceChildren()};
   const credit=box(film?map:root,'tm-sources');
   const citation=box(credit,'tm-credit','a');
-  citation.href='assets/travel-geography.txt?v=8';
+  citation.href='assets/travel-geography.txt?v=9';
   citation.target='_blank';
   citation.rel='noopener';
   const osm=box(credit,'tm-credit','a');
@@ -101,6 +108,35 @@
   let active=null,preview=null;
   const view={x:0,y:0,k:1};
   const pointOnScreen=p=>[(p.x-view.x)*view.k/atlas.width,(p.y-view.y)*view.k/atlas.height];
+  // Reserve space for every geographic point before placing names. Dense
+  // pairs get priority, with more captions fitting as the reader zooms.
+  const captions=Object.keys(labelPosition).map(get);
+  const overlaps=(a,b)=>a.left<b.right && b.left<a.right && a.top<b.bottom && b.top<a.bottom;
+  function placeLabels(){
+    const px=p=>(p.x-view.x)*view.k,py=p=>(p.y-view.y)*view.k;
+    const used=locations.map(p=>({
+      left:px(p)-14,right:px(p)+14,top:py(p)-14,bottom:py(p)+14
+    }));
+    for(const p of captions){
+      const b=p.bounds;
+      const rect={left:px(p)+b.x-3,right:px(p)+b.x+b.width+3,
+        top:py(p)+b.y-3,bottom:py(p)+b.y+b.height+3};
+      const show=px(p)>=0&&px(p)<=atlas.width&&py(p)>=0&&py(p)<=atlas.height
+        &&rect.left>0&&rect.right<atlas.width&&rect.top>0&&rect.bottom<atlas.height
+        &&!used.some(r=>overlaps(rect,r));
+      if(show)used.push(rect);
+      if(p.labelShown===show)continue;
+      p.labelShown=show;
+      p.label.style.display=show?'':'none';
+      if(p.leader)p.leader.style.display=p.label.style.display;
+    }
+  }
+  function measureLabels(){
+    for(const p of captions){p.label.style.display='';p.labelShown=null}
+    for(const p of captions)p.bounds=p.label.getBBox();
+    placeLabels();
+  }
+
   function marks(){
     const current=preview||active;
     for(const [code,el] of areas)el.classList.toggle('tm-emphasis',current?.code===code);
@@ -112,7 +148,7 @@
       }
     }
     hint.hidden=true;
-    if(!current||current.label||!menu.hidden)return;
+    if(!current||current.labelShown||!menu.hidden)return;
     const [u,v]=pointOnScreen(current);
     if(u<0||v<0||u>1||v>1)return;
     hint.hidden=false;
@@ -185,11 +221,15 @@
   function labelMap(){
     dismiss();
     for(const p of locations)if(p.label)p.label.textContent=name(p);
+    measureLabels();
     citation.textContent=film?text('Tianditu · Map credits','天地图 · 地图来源'):text('Map adapted from Tianditu · Arid Land Ecology and Resources Science Data Center','底图引自天地图 www.tianditu.gov.cn · 干旱区生态与资源科学数据中心');
     osm.textContent=text('© OpenStreetMap contributors','© OpenStreetMap 贡献者');
     marks();
   }
   labelMap();
+  if(window.ResizeObserver)new ResizeObserver(measureLabels).observe(earth);
+  else window.addEventListener('resize',measureLabels);
+  document.fonts?.ready.then(measureLabels);
   new MutationObserver(labelMap).observe(document.documentElement,{attributeFilter:['lang']});
   if(film)return;
 
@@ -214,6 +254,7 @@
     plane.classList.toggle('zoomed',k>1);
     plane.style.setProperty('--map-scale',k);
     for(const p of locations)p.pin.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+(1/k)+')');
+    placeLabels();
     zoomOut.disabled=k<=1;
     home.hidden=k<=1;
     zoomIn.disabled=k>=16;

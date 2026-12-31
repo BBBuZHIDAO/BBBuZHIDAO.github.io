@@ -54,12 +54,12 @@ html[lang=zh-CN] .scene-copy p{line-height:1.9;letter-spacing:.024em}
 .visual>img,.dishes img{width:100%;height:100%;object-fit:cover}
 .modeling .visual>img{object-fit:contain;transform-origin:50% 32%;position:absolute;inset:0}
 .research .visual .heat-sketch{position:absolute;inset:0;object-fit:contain;background:#f4f2ee}
-.dishes{position:absolute;transform-origin:37% 47%;inset:0;display:grid;grid-template-columns:57fr 43fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
+.dishes{position:absolute;transform-origin:28.5% 50%;inset:0;display:grid;grid-template-columns:57fr 43fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
 .dishes img:first-child{grid-row:1/3}
 .dishes img{min-height:0;min-width:0}
 .travel .map-film{width:100%;position:absolute;inset:0}
 .travel .map-film .tm-viewport{width:100%;height:100%}
-.matter,.instrument{display:none}
+.crystal,.instrument{display:none}
 .scales:not(.pinned) .stop{margin:28px 0 52px;--figure:min(46vw,465px)}
 .scales:not(.pinned) .software .visual>img{object-fit:contain;position:absolute}
 .scales.pinned{height:calc(var(--stage) + 4.44 * var(--stride))}
@@ -68,11 +68,15 @@ html[lang=zh-CN] .scene-copy p{line-height:1.9;letter-spacing:.024em}
 .pinned .stops{position:relative;height:var(--figure);isolation:isolate}
 .pinned .stop{position:absolute;inset:0;pointer-events:none}
 .pinned .stop .scene-copy{visibility:hidden}
-.pinned .current{z-index:2;pointer-events:auto}
+.pinned .current{pointer-events:auto}
 .pinned .current .scene-copy{visibility:visible}
 .pinned .visual{visibility:hidden;contain:paint}
 .pinned :is(.software,.research) .visual{display:none}
-.pinned .matter{display:block;position:absolute;width:var(--art);height:var(--figure);top:0;right:0;background:radial-gradient(ellipse at 53% 49%,#393938,#202222 70%,#181b1c)}
+.pinned .crystal{pointer-events:none;z-index:7;display:block;position:absolute;width:var(--art);height:var(--figure);top:0;right:0;background:radial-gradient(ellipse at 53% 49%,#393938,#202222 70%,#181b1c)}
+.crystal canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.pinned .cooking .visual{z-index:6;background:var(--bg)}
+.pinned .modeling .visual{z-index:5;background:var(--bg)}
+.pinned .modeling .visual>img{position:relative;inset:auto;width:auto;max-width:100%;height:var(--figure)}
 .pinned .instrument{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:22px;min-height:28px}
 .guide,.skip-tour{display:flex;align-items:center;gap:9px}
 .guide .icon{color:var(--red)}

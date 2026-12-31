@@ -65,6 +65,8 @@ https://www.openstreetmap.org/node/279116876
 https://www.openstreetmap.org/node/244080944
 北京 · 北京市    116.3912972, 39.9057136
 https://www.openstreetmap.org/node/25248662
+济南 · 济南市    117.1138479, 36.6519754
+https://www.openstreetmap.org/node/244080861
 泰山 · 玉皇顶    117.1032653, 36.2570035
 https://www.openstreetmap.org/node/2338427466
 兰州 · 兰州市    103.8394984, 36.0526223

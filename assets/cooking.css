@@ -86,3 +86,13 @@
   #cooking .table-set figure:nth-child(5){margin-left:6px}
   #cooking .table-set figcaption{margin-top:7px}
 }
+
+/* A row of four bowls, then three larger photos. End with the ladle of broth. */
+#cooking .soup-set{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+#cooking .soup-set figure{grid-column:span 3;min-width:0}
+#cooking .soup-set figure:nth-child(n+5){grid-column:span 4}
+#table{scroll-margin-top:calc(var(--bar) + 18px)}
+@media(max-width:780px){
+  #cooking .soup-set figure:nth-child(n){grid-column:span 6}
+  #cooking .soup-set figure:last-child{grid-column:1/-1}
+}
