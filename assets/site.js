@@ -48,12 +48,36 @@ function language(zh) {
 }
 lang.hidden = false;
 language(new URLSearchParams(location.search).get('lang') === 'zh');
+// On photo pages translated captions can change the height of many rows.
+// Keep the photograph nearest the middle of the mobile viewport in place.
+function visiblePhoto() {
+  if (!matchMedia('(max-width: 780px), (pointer: coarse)').matches) return;
+  const top = $('.top')?.getBoundingClientRect().bottom || 0;
+  const middle = (top + innerHeight) / 2;
+  let best, distance = Infinity;
+  for (const shot of all('[data-gallery] .shot')) {
+    const box = shot.getBoundingClientRect();
+    if (!box.width || box.bottom <= top || box.top >= innerHeight) continue;
+    const delta = Math.abs((box.top + box.bottom) / 2 - middle);
+    if (delta < distance) {
+      best = shot;
+      distance = delta;
+    }
+  }
+  return best;
+}
+
 lang.onclick = () => {
-  const target = activeSection();
+  const photo = scrollY > 0 && visiblePhoto();
+  const target = photo || activeSection();
   const offset = target?.getBoundingClientRect().top;
   language(!chinese);
-  if (target && scrollY > 100)
-    window.scrollBy({top:target.getBoundingClientRect().top - offset, behavior:'instant'});
+  if (target && (photo || scrollY > 100)) {
+    const restore = () => window.scrollBy({top:target.getBoundingClientRect().top - offset, behavior:'instant'});
+    // The travel album also updates its layout in a language observer.
+    if (photo) requestAnimationFrame(restore);
+    else restore();
+  }
   const url = new URL(location.href);
   if (chinese) url.searchParams.set('lang', 'zh');
   else url.searchParams.delete('lang');
@@ -121,16 +145,66 @@ function bindArrows(area, move) {
 
 const gallery = $('#gallery');
 if (gallery && gallery.showModal) {
-  let photos, index;
+  const viewer = $('.viewer', gallery);
+  const originals = new Map();
+  let photos, index, preloadTimer;
+
+  function original(shot, priority) {
+    let image = originals.get(shot);
+    if (!image) {
+      image = new Image();
+      image.fetchPriority = priority;
+      image.src = shot.href;
+      originals.set(shot, image);
+    } else if (priority === 'high') image.fetchPriority = priority;
+    return image;
+  }
+
+  function retain(keep) {
+    clearTimeout(preloadTimer);
+    for (const [shot, image] of originals) {
+      if (keep.includes(shot)) continue;
+      if (!image.complete) image.removeAttribute('src');
+      originals.delete(shot);
+    }
+  }
+
   function view(delta) {
-    index = (index + delta + photos.length) % photos.length;
+    const count = photos.length;
+    index = (index + delta + count) % count;
     const shot = photos[index];
-    $('.viewer').classList.toggle('single',photos.length===1);
+    const neighbors = count > 1 ? [photos[(index + count - 1) % count], photos[(index + 1) % count]] : [];
+    retain([shot, ...neighbors]);
+    viewer.classList.toggle('single', count === 1);
     const title = chinese ? shot.dataset.cn : shot.dataset.en;
-    $('.viewer img').src = shot.href;
-    $('.viewer img').alt = title;
-    $('.legend span').textContent = title;
-    $('.legend small').textContent = two(index+1) + ' / ' + two(photos.length);
+
+    // A fresh element never paints the previous photo with the next title.
+    // The thumbnail is the sole srcset candidate. The full URL in src keeps
+    // the same orientation rules for both resolutions of a dish.
+    const thumb = $('img', shot);
+    const preview = new Image();
+    preview.alt = title;
+    preview.srcset = thumb.currentSrc || thumb.src;
+    preview.src = shot.href;
+    $('img', viewer).replaceWith(preview);
+    $('.legend span', gallery).textContent = title;
+    $('.legend small', gallery).textContent = two(index + 1) + ' / ' + two(count);
+
+    const full = original(shot, 'high');
+    full.decode().then(() => {
+      // A later navigation replaces this preview, even on A → B → A.
+      if (!gallery.open || !preview.isConnected) return;
+      full.alt = title;
+      preview.replaceWith(full);
+      const link = navigator.connection;
+      if (!neighbors.length || link?.saveData || /2g$/.test(link?.effectiveType)) return;
+      preloadTimer = setTimeout(() => {
+        if (gallery.open) for (const neighbor of neighbors) original(neighbor, 'low');
+      }, 250);
+    }).catch(() => {
+      // Keep the thumbnail if the full-size file is missing or unreadable.
+      if (originals.get(shot) === full) originals.delete(shot);
+    });
   }
   all('[data-gallery]').forEach(group => {
     const shots = all('.shot',group);
@@ -145,7 +219,34 @@ if (gallery && gallery.showModal) {
   });
   bindArrows(gallery,view);
   $('.dismiss').onclick = () => gallery.close();
-  gallery.onclick = e => { if (e.target === gallery) gallery.close(); };
+  gallery.addEventListener('close', () => {
+    if (!gallery.open) retain([]);
+  });
+
+  // object-fit: contain leaves clickable margins inside the img element.
+  // Its bounding box is already rotated, so use the displayed aspect ratio.
+  let down;
+  gallery.addEventListener('pointerdown', e => { down = e.isPrimary ? e : null; });
+  function closeOnMargin(e, point) {
+    if (e.target.closest('button, .legend')) return;
+    if (down && Math.hypot(point.clientX - down.clientX, point.clientY - down.clientY) > 10) return;
+    const image = $('img', viewer);
+    const box = image.getBoundingClientRect();
+    let w = image.naturalWidth, h = image.naturalHeight;
+    if (Math.abs(parseFloat(getComputedStyle(image).rotate)) === 90) [w, h] = [h, w];
+    const scale = Math.min(box.width / w, box.height / h);
+    const x = Math.abs(point.clientX - (box.left + box.right) / 2);
+    const y = Math.abs(point.clientY - (box.top + box.bottom) / 2);
+    if (x > scale * w / 2 || y > scale * h / 2) {
+      e.preventDefault();
+      gallery.close();
+    }
+  }
+  gallery.onclick = e => closeOnMargin(e, e);
+  // Browsers can suppress the next synthetic click after a quick swipe.
+  gallery.addEventListener('touchend', e => {
+    if (down && e.cancelable && !e.touches.length) closeOnMargin(e, e.changedTouches[0]);
+  }, {passive:false});
 }
 if ($('#print')) {
   $('#print').hidden = false;

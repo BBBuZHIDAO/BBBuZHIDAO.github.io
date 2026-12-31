@@ -419,7 +419,14 @@
     if(origin!=='url')updateAddress(id||'places');
     if(album||origin==='clear'){
       panel.focus({preventScroll:true});
-      panel.scrollIntoView({block:'start'});
+      const align=()=>panel.scrollIntoView({block:'start'});
+      // On narrow screens the introduction can wrap once the font loads.
+      if(origin==='url'&&gallery.classList.contains('pair')&&document.fonts?.status==='loading'){
+        const startY=scrollY;
+        document.fonts.ready.then(()=>{
+          if(album===id&&scrollY===startY&&document.activeElement===panel)align();
+        });
+      }else align();
     }else if(active){
       // Leave the full album available when the selected stop has no pictures.
       if(root.getBoundingClientRect().top < 0 || origin==='url')root.scrollIntoView({block:'start'});

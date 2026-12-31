@@ -75,7 +75,7 @@
 .trip-grid.pair{display:flex;align-items:flex-start;gap:24px;max-width:calc(63svh * var(--combined) + 24px);margin-inline:auto}
 .trip-grid.pair figure{flex:var(--format) 1 0%;width:100%}
 .trip-grid.pair .shot{aspect-ratio:auto;background:transparent;display:flex;align-items:center;justify-content:center}
-.trip-grid.pair .shot img{height:auto;max-height:63svh;width:auto;object-fit:contain}
+.trip-grid.pair .shot img{height:auto;max-height:63svh;width:min(100%,calc(63svh * var(--format)));object-fit:contain}
 .trip-grid.pair figcaption{justify-content:center;text-align:center}
 @media(max-width:640px){
  .trip-grid.pair{display:grid;grid-template-columns:1fr}

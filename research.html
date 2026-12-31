@@ -3,12 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Hekai Bu — software engineer at Wisevolve and research assistant at Bohai University. GPU software for machine-learning interatomic potentials, heat transport in 2D materials, photography, cooking and travel.">
+  <meta name="description" content="How does a small twist change heat flow between layers? My research on interatomic potentials, molecular dynamics and heat transfer.">
+  <link rel="canonical" href="https://bbbuzhidao.github.io/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hekai Bu">
+  <meta property="og:url" content="https://bbbuzhidao.github.io/research.html">
+  <meta property="og:title" content="Heat transport in 2D materials — Hekai Bu">
+  <meta property="og:description" content="How does a small twist change heat flow between layers? My research on interatomic potentials, molecular dynamics and heat transfer.">
+  <meta property="og:image" content="https://bbbuzhidao.github.io/assets/share/research.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two atomic sheets with wavy arrows showing heat flow across their interface.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Heat transport in 2D materials — Hekai Bu">
+  <meta name="twitter:description" content="How does a small twist change heat flow between layers? My research on interatomic potentials, molecular dynamics and heat transfer.">
+  <meta name="twitter:image" content="https://bbbuzhidao.github.io/assets/share/research.jpg">
+  <meta name="twitter:image:alt" content="Two atomic sheets with wavy arrows showing heat flow across their interface.">
   <title>Research — Hekai Bu</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=7">
-  <script defer src="assets/site.js?v=7"></script>
+  <link rel="stylesheet" href="assets/style.css?v=10">
+  <script defer src="assets/site.js?v=10"></script>
 </head>
 <body id="home" class="inner" data-title="卜河凯 · 科研">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -47,13 +63,15 @@
         <h1 class="heading" data-zh="二维材料中的热输运">Heat transport in 2D materials</h1>
         <p><span data-zh="将两片二维材料叠在一起，轻轻转动其中一片，就会改变界面两侧原子的排列方式。我研究这种变化如何影响热量从一层传到另一层。">A small twist between two stacked layers changes how their atoms line up. I study how this change in alignment affects heat flow across the interface.</span></p>
         <p><span data-zh="在武汉大学欧阳稳根教授的指导下，我为 GPUMD 编写了 NEP + ILP 混合势的 GPU 代码。我们用机器学习势 NEP 描述层内成键，用层间势 ILP 描述层与层之间的相互作用，再通过分子动力学模拟研究界面传热。">Under the supervision of Professor Wengen Ouyang at Wuhan University, I wrote the GPU code for the NEP + ILP hybrid potential in GPUMD. It combines a machine-learned model of bonding within each layer (NEP) with a model of the forces between layers (ILP).</span></p>
+        <p><span data-zh="我们模拟了 MoS₂、MoSe₂、WS₂ 和 WSe₂ 各自的同质叠层。层间转角从 0° 增至约 5° 时，界面上高效传热的区域缩小，四种材料的面外热导率都明显下降。">We simulated stacks made entirely of MoS₂, MoSe₂, WS₂ or WSe₂. In each material, increasing the twist angle from 0° to about 5° shrank the regions where heat flowed most efficiently and sharply reduced cross-plane thermal conductivity.</span></p>
         <div class="links">
           <a href="https://doi.org/10.1016/j.jmps.2026.106540" class="text-link" target="_blank" rel="noopener"><span data-zh="方法 · JMPS">Method · JMPS</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
           <a href="https://doi.org/10.1021/acs.jctc.5c01950" class="text-link" target="_blank" rel="noopener"><span data-zh="热输运 · JCTC">Heat transport · JCTC</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
+          <a href="https://doi.org/10.1021/acsnano.4c12148" class="text-link" target="_blank" rel="noopener"><span data-zh="转角 · ACS Nano">Twist angle · ACS Nano</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
         </div>
       </div>
       <figure class="layer-figure">
-        <img src="assets/layer-heat.svg" alt="Three arrows show the net heat flow between two atomic layers" data-alt="三支箭头表示两层原子之间的净热流方向">
+        <img src="assets/layer-heat.svg?v=10" alt="Three arrows show the net heat flow between two atomic layers" data-alt="三支箭头表示两层原子之间的净热流方向">
         <figcaption><span data-zh="热流方向示意，从较热的上层到较冷的下层。">Heat flows from the warmer layer to the cooler one.</span></figcaption>
       </figure>
     </div>
