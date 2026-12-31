@@ -80,9 +80,6 @@ h4{font-size:clamp(16px,1.23vw,18px);letter-spacing:-.03em;line-height:1.25;max-
 .pre-label{padding:2em 0;color:var(--red)}
 .paper-list a:hover h4,.mail:hover{color:var(--red)}
 /* Bibliography links */
-.papers .context{margin:0 0 1.5em}
-.papers .context .text-link{color:var(--muted)}
-.papers .context .text-link:hover{color:var(--red)}
 /* Photography */
 .row,.end,.station{display:flex;align-items:center;justify-content:space-between;gap:1.5em}
 .row .text-link{flex:none}
@@ -92,7 +89,10 @@ h4{font-size:clamp(16px,1.23vw,18px);letter-spacing:-.03em;line-height:1.25;max-
 
 .bio{display:grid;grid-template-columns:min(30%,280px) 1fr;align-items:center;gap:8%}
 .bio>img{aspect-ratio:4/5;object-position:bottom}
-.bio p{max-width:45ch}
+.bio p{max-width:59ch;text-wrap:pretty}
+.about .bio{align-items:start}
+.about .bio>img{margin-top:5px}
+@media(min-width:781px) and (max-width:1024px){.about .bio p{font-size:15px}}
 footer{background:#edeae4;padding-top:clamp(36px,4vw,68px)}
 footer p{font-size:15px}
 .mail{display:flex;align-items:center;gap:.4em;width:fit-content;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.035em;line-height:1.35;margin:.4em 0 1.4em}
@@ -281,6 +281,8 @@ html[lang=zh-CN] .inner .heading{font-weight:500;letter-spacing:.01em;line-heigh
 .software-list{margin-top:32px}
 .software-entry{display:grid;grid-template-columns:25fr 54fr 13fr;column-gap:4%;padding:25px 0;border-top:1px solid var(--line)}
 .software-entry:last-child{padding-bottom:0}
+.software-identity{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.affiliation{font-size:13px;font-weight:460;letter-spacing:.005em;color:var(--muted);line-height:1.45}
 .inner .software-entry h2,.inner .impact h2{font-size:20px;line-height:1.36;letter-spacing:-.028em;font-weight:520}
 .software-entry h2 small{display:block;font:13px var(--mono);letter-spacing:.04em;color:var(--red);margin-top:8px}
 .inner .software-entry p{margin:0;max-width:66ch;font-size:15px;line-height:1.66;color:var(--ink)}
@@ -301,6 +303,7 @@ html[lang=zh-CN] .inner .heading{font-weight:500;letter-spacing:.01em;line-heigh
 .viewer.single .icon-button{visibility:hidden}
 @media(max-width:900px){.research-body,.citations{gap:4%}}
 @media(max-width:780px){
+ .software-identity{gap:5px}
  .software-entry{grid-template-columns:1fr;gap:14px;padding:22px 0}
  .software-entry>.links{flex-direction:row;justify-self:start;gap:22px}
  .software-entry h2 small{display:inline-block;margin-left:.8em}

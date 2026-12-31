@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Hekai Bu — software engineer at Wisevolve and research assistant at Bohai University. Molecular dynamics, layered materials, photography, cooking and travel.">
+  <meta name="description" content="Hekai Bu — software engineer at Wisevolve and research assistant at Bohai University. GPU software for machine-learning interatomic potentials, heat transport in 2D materials, photography, cooking and travel.">
   <title>Software — Hekai Bu</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=6">
-  <script defer src="assets/site.js?v=6"></script>
+  <link rel="stylesheet" href="assets/style.css?v=7">
+  <script defer src="assets/site.js?v=7"></script>
 </head>
 <body id="home" class="inner" data-title="卜河凯 · 软件">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -24,12 +24,12 @@
   <div class="wrap bar">
     <a class="brand" href="index.html">Hekai Bu</a>
     <nav id="nav" aria-label="Main" data-label="主导航">
+      <a href="about.html"><span data-zh="关于我">About</span></a>
       <a aria-current="page" href="software.html"><span data-zh="软件">Software</span></a>
       <a href="research.html"><span data-zh="科研">Research</span></a>
       <a href="cooking.html"><span data-zh="烹饪">Cooking</span></a>
       <a href="modeling.html"><span data-zh="模特">Modeling</span></a>
       <a href="travel.html"><span data-zh="旅行">Travel</span></a>
-      <a href="about.html"><span data-zh="关于我">About</span></a>
     </nav>
     <div class="actions">
       <button id="lang" lang="zh-CN" hidden>中文</button>
@@ -44,10 +44,13 @@
     <div class="chapter wrap">
       <div class="label"><b>Å &nbsp; / &nbsp; 10⁻¹⁰ m</b> <span data-zh="软件">Software</span></div>
       <h1 class="heading" data-zh="我参与开发的科学计算软件">Scientific software</h1>
-      <p class="lead"><span data-zh="我写的 GPU 程序主要做两件事。先用一批原子构型训练势函数，再用它计算模拟中每一步的能量和力。">I write GPU code for two parts of molecular dynamics. First we fit an interatomic potential, then we use it to calculate energies and forces as the atoms move.</span></p>
+      <p class="lead"><span data-zh="我开发的 GPU 软件用原子构型训练机器学习势函数，再用训练好的模型计算分子动力学模拟中每一步的能量和力。">I write GPU software to train machine-learning interatomic potentials and use them to calculate energies and forces in molecular dynamics simulations.</span></p>
       <div class="software-list">
       <article class="software-entry" id="wpe">
-        <h2>Wisevolve Potential Engine<small>WPE</small></h2>
+        <div class="software-identity">
+          <h2>Wisevolve Potential Engine<small>WPE</small></h2>
+          <span class="affiliation" data-zh="智演科技 · Wisevolve">Wisevolve</span>
+        </div>
         <div>
           <p><span data-zh="WPE 根据势函数和模拟阶段选择 GPU 执行方式，之后在原子移动的过程中重复使用。模拟流程仍由 GPUMD 控制。">WPE chooses a GPU execution strategy for each potential and stage of a simulation, then reuses it as the atoms move. GPUMD controls the simulation.</span></p>
           <p class="conditions"><span data-zh="预印本中的测试使用一张 RTX 5090，106 个 NEP 任务的中位吞吐量为每秒 1.09 亿原子步。">In our preprint, median throughput across 106 NEP workloads was 109 million atom-steps per second on one RTX 5090.</span></p>
@@ -55,7 +58,10 @@
         <div class="links"><a href="https://github.com/Wisevolve/Wisevolve-Potential-Engine" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2610.17366" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
       </article>
       <article class="software-entry" id="wpt">
-        <h2>Wisevolve Potential Trainer<small>WPT</small></h2>
+        <div class="software-identity">
+          <h2>Wisevolve Potential Trainer<small>WPT</small></h2>
+          <span class="affiliation" data-zh="智演科技 · Wisevolve">Wisevolve</span>
+        </div>
         <div>
           <p><span data-zh="WPT 用来训练 NEP 和 qNEP 模型。损失计算、梯度计算和参数更新都在 GPU 上完成。">WPT trains NEP and qNEP models. It keeps the loss calculation, gradients and parameter updates on the GPU.</span></p>
           <p class="conditions"><span data-zh="在预印本的 NEP89 测试中，单张 RTX 5090 以 512 为批大小，用 537,641 个构型训练 100 轮，用时 37.6 分钟。">On a single RTX 5090, 100 epochs on the original NEP89 dataset took 37.6 minutes with a batch size of 512 and 537,641 structures.</span></p>
@@ -63,18 +69,21 @@
         <div class="links"><a href="https://github.com/Wisevolve/Wisevolve-Potential-Trainer" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2612.21088" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
       </article>
       <article class="software-entry" id="gpumd">
-        <h2>GPUMD</h2>
+        <div class="software-identity">
+          <h2>GPUMD</h2>
+          <span class="affiliation" data-zh="GPUMD 开发者团队">GPUMD Developer Team</span>
+        </div>
         <div>
-          <p><span data-zh="我从石墨烯和六方氮化硼的层间相互作用做起，后来把实现推广到更多层状材料。我还参与了摩擦模拟和路径积分分子动力学的 GPU 并行开发。">I started with interlayer forces in graphene and hexagonal boron nitride, then extended the implementation to other layered materials. I also worked on friction simulations and path-integral molecular dynamics.</span></p>
-          <p class="conditions"><span data-zh="混合势包括 SW + ILP、Tersoff + ILP 和 NEP + ILP。">The hybrid potentials include SW + ILP, Tersoff + ILP and NEP + ILP.</span></p>
-          <div class="links pr-list"><a href="https://github.com/brucefan1983/GPUMD/pull/835" class="text-link" target="_blank" rel="noopener"><span data-zh="石墨烯与 h-BN">Graphene and h-BN</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/brucefan1983/GPUMD/pull/951" class="text-link" target="_blank" rel="noopener"><span data-zh="通用 NEP + ILP">General NEP + ILP</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/brucefan1983/GPUMD/pull/1273" class="text-link" target="_blank" rel="noopener"><span data-zh="摩擦模拟">Friction</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/brucefan1983/GPUMD/pull/1777" class="text-link" target="_blank" rel="noopener"><span data-zh="路径积分">Path integrals</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
+          <p><span data-zh="我为 GPUMD 实现了三种层状材料混合势，开发了弹簧加载功能，并通过 C 接口将 WPE 接入 GPUMD。">I contributed three hybrid potentials for layered materials to GPUMD, added the add_spring command for spring loading, and integrated WPE through its C API.</span></p>
+          <p class="conditions"><span data-zh="三种混合势分别是 SW + ILP、Tersoff + ILP 和 NEP + ILP。">The three combinations are SW + ILP, Tersoff + ILP and NEP + ILP.</span></p>
+          <div class="links pr-list"><a href="https://github.com/brucefan1983/GPUMD/pull/951" class="text-link" target="_blank" rel="noopener"><span data-zh="NEP + ILP">NEP + ILP</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/brucefan1983/GPUMD/pull/1273" class="text-link" target="_blank" rel="noopener"><span data-zh="弹簧">Springs</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/brucefan1983/GPUMD/pull/1791" class="text-link" target="_blank" rel="noopener"><span data-zh="WPE 接口">WPE API</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
         </div>
         <div class="links"><a href="https://github.com/brucefan1983/GPUMD/pulls?q=is%3Apr+author%3ABBBuZHIDAO+is%3Amerged" class="text-link" target="_blank" rel="noopener"><span data-zh="我的贡献">Contributions</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://gpumd.cn/teams_en.html" class="text-link" target="_blank" rel="noopener"><span data-zh="开发团队">Team</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
       </article>
       </div>
     </div>
   </section>
-  <section class="wrap onward"><p><span data-zh="从一个原子和它的近邻拉远，眼前是两层材料。热要怎样穿过它们之间的间隙？">Step back from one atom and its neighbours. Together they form sheets, and heat has to cross the gap between them.</span></p><a href="index.html"><svg aria-hidden="true" class="icon "><use href="#left"/></svg><span data-zh="首页">Home</span></a><a href="research.html"><small><span data-zh="下一站">Up next</span> · nm</small><span data-zh="科研">Research</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></section>
+  <section class="wrap onward"><p><span data-zh="从一个原子和它的近邻拉远，眼前是两层材料。热要怎样穿过它们之间的间隙？">Step back from one atom and its neighbours. Together they form sheets, and heat has to cross the gap between them.</span></p><a href="about.html"><svg aria-hidden="true" class="icon "><use href="#left"/></svg><span data-zh="关于我">About</span></a><a href="research.html"><small><span data-zh="下一站">Up next</span> · nm</small><span data-zh="科研">Research</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></section>
 </main>
 <footer id="contact">
   <div class="wrap">

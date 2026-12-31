@@ -1,5 +1,5 @@
 // Province artwork, projection and sources are documented in travel-geography.txt.
-// Coordinates are city/landmark references. dx/dy separate nearby pins on this small map.
+// WGS84 city and landmark references © OpenStreetMap contributors (ODbL).
 (() => {
   'use strict';
   const root=document.querySelector('.travel-map');
@@ -9,29 +9,29 @@
   const zh=()=>document.documentElement.lang.startsWith('zh');
   const text=(en,cn)=>zh()?cn:en;
   const locations=[
-    ["harbin","Harbin","哈尔滨","Heilongjiang","黑龙江",126.6409,45.7576,23],
-    ["jinzhou","Jinzhou","锦州","Liaoning","辽宁",121.127,41.096,21],
-    ["beijing","Beijing","北京","Beijing","北京",116.4074,39.9042,11],
-    ["tai","Mount Tai","泰山","Shandong","山东",117.1075,36.2558,37],
-    ["lanzhou","Lanzhou","兰州","Gansu","甘肃",103.8268,36.0606,62],
-    ["luoyang","Luoyang","洛阳","Henan","河南",112.454,34.62,41,-13,-17],
-    ["hua","Mount Hua","华山","Shaanxi","陕西",110.083,34.483,61],
-    ["song","Mount Song","嵩山","Henan","河南",112.93465,34.4724,41,12,14],
-    ["sawu","Mount Sawu","萨武神山","Sichuan","四川",102.4,31.2,51,-7,-8],
-    ["wuhan","Wuhan","武汉","Hubei","湖北",114.2975,30.595,42],
-    ["chengdu","Chengdu","成都","Sichuan","四川",104.0665,30.5728,51,6,7],
-    ["jiujiang","Jiujiang","九江","Jiangxi","江西",115.954,29.661,36,19,-27],
-    ["lu","Mount Lu","庐山","Jiangxi","江西",115.9934,29.5594,36,25,6],
-    ["changsha","Changsha","长沙","Hunan","湖南",112.939,28.228,43,-12,5],
-    ["longhu","Mount Longhu","龙虎山","Jiangxi","江西",116.99,28.08,36,13,10],
-    ["zunyi","Zunyi","遵义","Guizhou","贵州",107.031,27.722,52],
-    ["wugong","Mount Wugong","武功山","Jiangxi","江西",114.17333,27.45528,36,0,12],
-    ["pingtan","Pingtan","平潭","Fujian","福建",119.7903,25.4986,35],
-    ["liuzhou","Liuzhou","柳州","Guangxi","广西",109.4278,24.3278,45],
-    ["shenzhen","Shenzhen","深圳","Guangdong","广东",114.0579,22.5431,44]
-  ].map(([id,en,cn,region,local,lon,lat,code,dx=0,dy=0])=>{
+    ["harbin","Harbin","哈尔滨","Heilongjiang","黑龙江",126.6276177,45.7593633,23],
+    ["jinzhou","Jinzhou","锦州","Liaoning","辽宁",121.1186159,41.1087113,21],
+    ["beijing","Beijing","北京","Beijing","北京",116.3912972,39.9057136,11],
+    ["tai","Mount Tai","泰山","Shandong","山东",117.1032653,36.2570035,37],
+    ["lanzhou","Lanzhou","兰州","Gansu","甘肃",103.8394984,36.0526223,62],
+    ["luoyang","Luoyang","洛阳","Henan","河南",112.4477046,34.6196539,41],
+    ["hua","Mount Hua","华山","Shaanxi","陕西",110.0781083,34.4777908,61],
+    ["song","Mount Song","嵩山","Henan","河南",112.9349216,34.4726536,41],
+    ["sawu","Mount Sawu","萨武神山","Sichuan","四川",102.2939128,31.3918243,51],
+    ["wuhan","Wuhan","武汉","Hubei","湖北",114.2921197,30.578891,42],
+    ["chengdu","Chengdu","成都","Sichuan","四川",104.063315,30.659867,51],
+    ["jiujiang","Jiujiang","九江","Jiangxi","江西",115.9474861,29.6653828,36],
+    ["lu","Mount Lu","庐山","Jiangxi","江西",115.9553713,29.5009084,36],
+    ["changsha","Changsha","长沙","Hunan","湖南",112.9717183,28.2001495,43],
+    ["longhu","Mount Longhu","龙虎山","Jiangxi","江西",117.034325,28.046119,36],
+    ["zunyi","Zunyi","遵义","Guizhou","贵州",106.9153158,27.6898179,52],
+    ["wugong","Mount Wugong","武功山","Jiangxi","江西",114.173305,27.4552029,36],
+    ["pingtan","Pingtan","平潭","Fujian","福建",119.7863991,25.5016433,35],
+    ["liuzhou","Liuzhou","柳州","Guangxi","广西",109.4239676,24.3284746,45],
+    ["shenzhen","Shenzhen","深圳","Guangdong","广东",114.0545429,22.5445741,44]
+  ].map(([id,en,cn,region,local,lon,lat,code])=>{
     const [x,y]=atlas.project(lon,lat);
-    return {id,en,cn,region,local,code:String(code)+'0000',x,y,dx,dy};
+    return {id,en,cn,region,local,code:String(code)+'0000',lon,lat,x,y};
   });
   const visited=new Set(locations.map(p=>p.code));
   const pictures=Array.from(document.querySelectorAll('.trip-grid [data-place]'));
@@ -62,60 +62,188 @@
     areas.set(code,el);
   }
   plane.insertAdjacentHTML('beforeend',atlas.sea+atlas.inset);
+  // The projection is shared by the province geometry and every point.
+  // Only the captions move. The pin centres always stay at the projected locations.
   const group=svg(plane,'g',{class:'places-group'});
-  // Give a few landmarks permanent labels and a larger touch target.
-  const labelSide={harbin:-1,beijing:-1,lanzhou:-1,chengdu:-1,jiujiang:1,lu:1};
-  for(const p of locations){
-    if(p.dx||p.dy)svg(group,'path',{class:'tm-leader',d:'M'+p.x+','+p.y+'l'+p.dx+','+p.dy});
-    p.hasPhoto=photoIds.has(p.id);
-    p.pin=svg(group,'g',{class:'tm-pin'+(p.hasPhoto?' tm-photo':''),'data-id':p.id,transform:'translate('+(p.x+p.dx)+' '+(p.y+p.dy)+')'});
-    svg(p.pin,'circle',{r:17,class:'tm-hit'});
-    svg(p.pin,'circle',{r:13,class:'tm-aura'});
-    svg(p.pin,'circle',{r:7.3,class:'tm-core'});
-    const side=labelSide[p.id];
-    if(side)p.label=svg(p.pin,'text',{class:'tm-label',x:side*21,dy:'.34em','text-anchor':side<0?'end':'start'});
-  }
-  const labelMap=()=>{
-    for(const p of locations)if(p.label)p.label.textContent=name(p);
+  const labelPosition={
+    harbin:[-20,0],beijing:[-20,-5],lanzhou:[-20,0],chengdu:[-33,30],
+    luoyang:[-36,-75],song:[33,23],jiujiang:[55,-26],lu:[63,19]
   };
-  labelMap();
-  new MutationObserver(labelMap).observe(document.documentElement,{attributeFilter:['lang']});
+  for(const p of locations){
+    p.hasPhoto=photoIds.has(p.id);
+    p.pin=svg(group,'g',{class:'tm-pin'+(p.hasPhoto?' tm-photo':''),'data-id':p.id,transform:'translate('+p.x+' '+p.y+')'});
+    const [lx,ly]=labelPosition[p.id]||[];
+    if(lx){
+      if(Math.abs(lx)>30)svg(p.pin,'path',{class:'tm-leader',d:'M0 0L'+(lx-7*Math.sign(lx))+' '+ly});
+      p.label=svg(p.pin,'text',{class:'tm-label',x:lx,y:ly,dy:'.34em','text-anchor':lx<0?'end':'start'});
+    }
+    svg(p.pin,'circle',{r:18,class:'tm-hit'});
+    svg(p.pin,'circle',{r:13,class:'tm-aura'});
+    svg(p.pin,'circle',{r:7,class:'tm-core'});
+  }
+
   const hint=box(earth,'tm-tip','span');
   hint.hidden=true;
   hint.setAttribute('aria-hidden','true');
-  const tip=p=>{
-    if(!p||p.label){hint.hidden=true;return}
-    hint.hidden=false;
-    hint.textContent=name(p);
-    hint.style.left=((p.x+p.dx)/atlas.width*100)+'%';
-    hint.style.top=((p.y+p.dy)/atlas.height*100)+'%';
-    hint.classList.toggle('edge',p.x>790);
-  };
+  const menu=box(map,'tm-choices');
+  menu.hidden=true;
+  const dismiss=()=>{menu.hidden=true;menu.replaceChildren()};
+  const credit=box(film?map:root,'tm-sources');
+  const citation=box(credit,'tm-credit','a');
+  citation.href='assets/travel-geography.txt';
+  citation.target='_blank';
+  citation.rel='noopener';
+  const osm=box(credit,'tm-credit','a');
+  osm.href='https://www.openstreetmap.org/copyright';
+  osm.target='_blank';
+  osm.rel='noopener';
   let active=null,preview=null;
-  const marks=()=>{
-    const point=preview||active;
-    for(const [code,el] of areas)el.classList.toggle('tm-emphasis',point?.code===code);
+  const view={x:0,y:0,k:1};
+  const pointOnScreen=p=>[(p.x-view.x)*view.k/atlas.width,(p.y-view.y)*view.k/atlas.height];
+  function marks(){
+    const current=preview||active;
+    for(const [code,el] of areas)el.classList.toggle('tm-emphasis',current?.code===code);
     for(const p of locations){
-      p.pin.classList.toggle('tm-lit',point===p);
+      p.pin.classList.toggle('tm-lit',current===p);
       if(p.button){
         p.button.classList.toggle('tm-peek',preview===p);
         p.button.setAttribute('aria-pressed',String(p===active));
       }
     }
-    tip(point);
-  };
+    hint.hidden=true;
+    if(!current||current.label||!menu.hidden)return;
+    const [u,v]=pointOnScreen(current);
+    if(u<0||v<0||u>1||v>1)return;
+    hint.hidden=false;
+    hint.textContent=name(current);
+    hint.style.left=100*u+'%';
+    hint.style.top=100*v+'%';
+    hint.classList.toggle('edge',u>.8);
+    hint.classList.toggle('below',v<.15);
+  }
   const peek=p=>{preview=p;marks()};
+  function openStop(p){
+    dismiss();
+    if(film)location.assign('travel.html'+(zh()?'?lang=zh':'')+'#'+p.id);
+    else select(p.id,'pin');
+  }
+
+  // Two stops can occupy the same screen pixel at national scale. Let the
+  // reader choose the intended stop, including on a small touchscreen.
+  function nearby(p,ev){
+    const pixels=earth.getBoundingClientRect().width*view.k/atlas.width;
+    const reach=ev.pointerType==='touch'?16:10;
+    return locations.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)*pixels<reach);
+  }
+  function showChoices(p,options){
+    dismiss();
+    menu.hidden=false;
+    peek(null);
+    for(const place of options){
+      const b=box(menu,'tm-pick'+(place.hasPhoto?' tm-photo':''),'button');
+      b.type='button';
+      b.dataset.id=place.id;
+      b.textContent=name(place);
+      b.onclick=()=>openStop(place);
+    }
+    const [u,v]=pointOnScreen(p);
+    const rect=earth.getBoundingClientRect(),outer=map.getBoundingClientRect();
+    const x=rect.left-outer.left+rect.width*u;
+    const y=rect.top-outer.top+rect.height*v;
+    menu.style.left=Math.max(4,Math.min(x-menu.offsetWidth/2,map.clientWidth-menu.offsetWidth-4))+'px';
+    menu.style.top=Math.max(4,y>menu.offsetHeight+12?y-menu.offsetHeight-10:Math.min(map.clientHeight-menu.offsetHeight-4,y+12))+'px';
+  }
+  function closest(p,ev){
+    if(ev.target===p.label)return p;
+    const cursor=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(plane.getScreenCTM().inverse());
+    const distance=q=>Math.hypot(cursor.x-q.x,cursor.y-q.y);
+    return locations.reduce((a,b)=>distance(b)<distance(a)?b:a,p);
+  }
   for(const p of locations){
-    p.pin.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')peek(p)});
+    const hover=e=>{
+      if(e.pointerType==='touch'||!menu.hidden)return;
+      const place=closest(p,e);
+      if(place!==preview)peek(place);
+    };
+    p.pin.addEventListener('pointerenter',hover);
+    p.pin.addEventListener('pointermove',hover);
     p.pin.addEventListener('pointerleave',()=>peek(null));
     p.pin.addEventListener('click',e=>{
       e.stopPropagation();e.preventDefault();
-      if(film) {
-        location.assign('travel.html'+(zh()?'?lang=zh':'')+'#'+p.id);
-      } else select(p.id,'pin');
+      if(e.target===p.label){openStop(p);return}
+      const stop=closest(p,e);
+      const picks=nearby(stop,e);
+      if(picks.length>1)showChoices(stop,picks);
+      else openStop(stop);
     });
   }
+  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))dismiss()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+  window.addEventListener('resize',dismiss);
+
+  function labelMap(){
+    dismiss();
+    for(const p of locations)if(p.label)p.label.textContent=name(p);
+    citation.textContent=film?text('Tianditu · Map credits','天地图 · 地图来源'):text('Map adapted from Tianditu · Arid Land Ecology and Resources Science Data Center','底图引自天地图 www.tianditu.gov.cn · 干旱区生态与资源科学数据中心');
+    osm.textContent=text('© OpenStreetMap contributors','© OpenStreetMap 贡献者');
+    marks();
+  }
+  labelMap();
+  new MutationObserver(labelMap).observe(document.documentElement,{attributeFilter:['lang']});
   if(film)return;
+
+  // Detail view. Zoom and pan the geographic viewBox, keeping the marker
+  // symbols and labels readable and at their original map coordinates.
+  const controls=box(map,'tm-controls');
+  const zoomIn=box(controls,'','button'),zoomOut=box(controls,'','button'),home=box(controls,'','button');
+  zoomIn.textContent='+';
+  zoomOut.textContent='−';
+  function labelControls(){
+    zoomIn.title=text('Zoom in','放大');
+    zoomOut.title=text('Zoom out','缩小');
+    for(const el of [zoomIn,zoomOut])el.setAttribute('aria-label',el.title);
+    home.textContent=text('Reset','全图');
+  }
+  function centre(k,focus){
+    const w=atlas.width/k,h=atlas.height/k;
+    view.x=Math.max(0,Math.min(focus.x-w/2,atlas.width-w));
+    view.y=Math.max(0,Math.min(focus.y-h/2,atlas.height-h));
+    view.k=k;
+    plane.setAttribute('viewBox',[view.x,view.y,w,h].join(' '));
+    plane.classList.toggle('zoomed',k>1);
+    plane.style.setProperty('--map-scale',k);
+    for(const p of locations)p.pin.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+(1/k)+')');
+    zoomOut.disabled=k<=1;
+    home.hidden=k<=1;
+    zoomIn.disabled=k>=16;
+    dismiss();
+    marks();
+  }
+  const midpoint=()=>({x:view.x+atlas.width/(2*view.k),y:view.y+atlas.height/(2*view.k)});
+  const resetView=()=>centre(1,midpoint());
+  zoomIn.onclick=()=>centre(Math.min(16,2*view.k),view.k===1?(active||get('hua')):midpoint());
+  zoomOut.onclick=()=>centre(Math.max(1,view.k/2),midpoint());
+  home.onclick=resetView;
+  let drag;
+  plane.addEventListener('pointerdown',ev=>{
+    if(view.k===1||ev.button!==0||!ev.isPrimary)return;
+    drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,from:midpoint()};
+  });
+  plane.addEventListener('pointermove',ev=>{
+    if(drag?.id!==ev.pointerId)return;
+    const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+    if(!drag.moved){
+      plane.setPointerCapture(ev.pointerId);
+      drag.moved=true;
+    }
+    const units=atlas.width/plane.getBoundingClientRect().width/view.k;
+    centre(view.k,{x:drag.from.x-dx*units,y:drag.from.y-dy*units});
+  });
+  function endDrag(ev){if(drag?.id===ev.pointerId)drag=null}
+  window.addEventListener('pointerup',endDrag);
+  window.addEventListener('pointercancel',endDrag);
+  resetView();
 
   // The city directory offers a large keyboard and touch target for every marker.
   const directory=box(root,'tm-directory');
@@ -138,22 +266,19 @@
   }
   const key=box(root,'tm-key');
   const legend=box(key,'tm-legend');
-  const attribution=box(key,'tm-credit','a');
-  attribution.href='assets/travel-geography.txt';
-  attribution.target='_blank';
-  attribution.rel='noopener';
+  root.append(credit);
   const panel=document.getElementById('travel-photos');
   const heading=document.getElementById('album-heading');
-  const others=panel.querySelector('[data-others]');
   const all=panel.querySelector('[data-all]');
   const gallery=panel.querySelector('.trip-grid');
   const back=panel.querySelector('.back-map');
   let album='';
   function render(){
+    labelControls();
     marks();
     title.textContent=active?name(active):text(locations.length+' places',locations.length+' 个地方');
     status.textContent=active
-      ? (region(active)===name(active)?'':region(active)+' · ')+(active.hasPhoto?text('View the photograph below','照片见下方'):text('Visited · No photo yet','去过，暂未收录照片'))
+      ? (region(active)===name(active)?'':region(active)+' · ')+(active.hasPhoto?text('Photos below','照片见下方'):text('Visited · No photo yet','去过，暂未收录照片'))
       : text('Across '+visited.size+' provinces and regions','走过 '+visited.size+' 个省、自治区和直辖市');
     reset.hidden=!active&&!album;
     reset.textContent=text('Show all','查看全部');
@@ -164,20 +289,25 @@
     }
     root.setAttribute('aria-label',text('Places I have visited in China','我的中国旅行足迹'));
     legend.innerHTML='<i></i>'+text('Visited area','去过的省区市')+'<i></i>'+text('With photos','有照片')+'<i></i>'+text('No photo yet','暂无照片');
-    attribution.textContent=text('Map credits ↗','地图来源 ↗');
     for(const f of pictures){
       f.hidden=!!album && f.dataset.place!==album;
       const img=f.querySelector('img');
       if(album&&!f.hidden){
-        img.style.setProperty('--format',Number(img.getAttribute('width'))/Number(img.getAttribute('height')));
+        f.style.setProperty('--format',Number(img.getAttribute('width'))/Number(img.getAttribute('height')));
         img.loading='eager';
         img.srcset=f.querySelector('a').href;
       }else img.removeAttribute('srcset');
     }
-    gallery.classList.toggle('single',pictures.filter(p=>!p.hidden).length===1);
-    heading.textContent=album==='others'?text('Others','未归类'):album?name(active):text('Travel photographs','旅途相册');
+    const count=pictures.filter(p=>!p.hidden).length;
+    if(count===2){
+      const ratios=pictures.filter(f=>!f.hidden).map(f=>Number(f.style.getPropertyValue('--format')));
+      gallery.style.setProperty('--combined',ratios[0]+ratios[1]);
+    }
+    gallery.classList.toggle('single',count===1);
+    gallery.classList.toggle('pair',count===2);
+    gallery.classList.toggle('filtered',!!album);
+    heading.textContent=album?name(active):text('Travel photographs','旅途相册');
     all.hidden=!album;
-    others.hidden=album==='others'||!photoIds.has('others');
   }
   function updateAddress(id){
     const url=new URL(location.href);
@@ -187,7 +317,9 @@
   function select(id,origin){
     preview=null;
     active=get(id)||null;
-    album=(id==='others'||active?.hasPhoto)?id:'';
+    album=active?.hasPhoto?id:'';
+    if(origin==='pick'&&view.k>1&&active)centre(view.k,active);
+    if(!active)resetView();
     render();
     if(origin!=='url')updateAddress(id||'places');
     if(album||origin==='clear'){
@@ -200,18 +332,18 @@
   }
   reset.onclick=()=>select('','reset');
   all.onclick=()=>select('','clear');
-  others.onclick=()=>select('others','filter');
   back.addEventListener('click',e=>{
     e.preventDefault();
     root.scrollIntoView({block:'start'});
     updateAddress('places');
     (active?.button||locations[0].button).focus({preventScroll:true});
   });
-  root.addEventListener('keydown',e=>{if(e.key==='Escape')select('','reset')});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.hidden)select('','reset')});
   new MutationObserver(render).observe(document.documentElement,{attributeFilter:['lang']});
   const fromUrl=()=>{
     const id=location.hash.slice(1);
-    if(id==='others'||get(id))select(id,'url');
+    if(id==='others'){select('lanzhou','url');updateAddress('lanzhou')}
+    else if(get(id))select(id,'url');
     else render();
   };
   fromUrl();

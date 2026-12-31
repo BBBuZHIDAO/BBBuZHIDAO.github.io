@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hekai Bu — Curriculum vitae</title>
-  <meta name="description" content="Academic CV of Hekai Bu. Interfacial thermal transport, hybrid interatomic potentials and GPU-accelerated molecular dynamics.">
+  <meta name="description" content="Academic CV of Hekai Bu. Machine-learning interatomic potentials, heat transfer, and GPU-accelerated molecular dynamics.">
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/cv.css">
-  <script defer src="assets/site.js?v=6"></script>
+  <link rel="stylesheet" href="assets/cv.css?v=7">
+  <script defer src="assets/site.js?v=7"></script>
 </head>
 <body data-title="卜河凯 · 学术简历">
 <header class="controls">
@@ -33,54 +33,63 @@
 
   <section>
     <h2 data-zh="现任职务">Current appointments</h2>
-    <p class="pair"><b><span data-zh="智演科技（锦州）">Wisevolve, Jinzhou</span></b><span data-zh="软件开发工程师">Software Development Engineer</span></p>
-    <p class="pair"><b><span data-zh="渤海大学">Bohai University</span></b><span data-zh="科研助研">Research Assistant</span></p>
+    <article class="position">
+      <h3 data-zh="智演科技（锦州）">Wisevolve</h3>
+      <span class="location" data-zh="锦州">Jinzhou, China</span>
+      <span data-zh="软件开发工程师">Software Development Engineer</span>
+      <span class="time" data-zh="2026 年 7 月至今">Jul 2026 – present</span>
+    </article>
+    <article class="position">
+      <h3 data-zh="渤海大学">Bohai University</h3>
+      <span class="location" data-zh="锦州">Jinzhou, China</span>
+      <span data-zh="科研助研">Research Assistant</span>
+      <span class="time" data-zh="2026 年 7 月至今">Jul 2026 – present</span>
+    </article>
   </section>
 
   <section>
     <h2 data-zh="研究方向">Research interests</h2>
-    <p><span data-zh="范德华界面的纳米尺度传热与声子输运、层状材料的机器学习原子间势、GPU 加速分子动力学。">Nanoscale heat transfer and phonon transport across van der Waals interfaces, machine-learning interatomic potentials for layered materials, and GPU-accelerated molecular dynamics.</span></p>
+    <p class="interests" data-zh="机器学习原子间势、传热和 GPU 加速分子动力学。">Machine-learning interatomic potentials, heat transfer, and GPU-accelerated molecular dynamics.</p>
   </section>
 
   <section>
     <h2 data-zh="教育经历">Education</h2>
     <p class="pair"><span><b><span data-zh="武汉大学">Wuhan University</span></b> · <span data-zh="固体力学硕士">M.S. in Solid Mechanics</span></span><span class="time" data-zh="2023 年 9 月至 2026 年 6 月">Sep 2023 – Jun 2026</span></p>
     <p class="pair"><span><b><span data-zh="武汉大学">Wuhan University</span></b> · <span data-zh="工程力学学士">B.Eng. in Engineering Mechanics</span></span><span class="time" data-zh="2019 年 9 月至 2023 年 6 月">Sep 2019 – Jun 2023</span></p>
-    <p class="distinctions"><span data-zh="曾获武汉大学二等奖学金、优秀学生荣誉（2021），全国大学生数学竞赛省级二等奖（2020）。">Honors include the Wuhan University Second-Class Scholarship and Outstanding Student Award (2021), and a provincial second prize in the National College Students’ Mathematics Competition (2020).</span></p>
+  </section>
+
+  <section class="honors">
+    <h2 data-zh="荣誉与奖项">Honors and awards</h2>
+    <p class="pair"><span data-zh="武汉大学学术创新二等奖">Second Prize for Academic Innovation, Wuhan University</span><time class="time">2026</time></p>
+    <p class="pair"><span data-zh="武汉大学二等奖学金、优秀学生">Second-Class Scholarship and Outstanding Student Award, Wuhan University</span><time class="time">2021</time></p>
+    <p class="pair"><span data-zh="全国大学生数学竞赛省级二等奖">Provincial Second Prize, National College Students’ Mathematics Competition</span><time class="time">2020</time></p>
   </section>
 
   <section>
     <h2 data-zh="研究与软件开发">Research and software development</h2>
     <article>
-      <h3><span data-zh="机器学习势的 GPU 加速">GPU acceleration of machine-learning potentials</span></h3>
-      <p><span data-zh="开发用于势函数训练与分子动力学模拟的软件。">Developed software for two stages of molecular dynamics.</span> <a href="https://github.com/Wisevolve/Wisevolve-Potential-Trainer" target="_blank" rel="noopener">Wisevolve Potential Trainer</a> <span data-zh="在 GPU 上训练 NEP 与 qNEP 模型。">trains NEP and qNEP models in CUDA.</span> <a href="https://github.com/Wisevolve/Wisevolve-Potential-Engine" target="_blank" rel="noopener">Wisevolve Potential Engine</a> <span data-zh="为 GPUMD 中的力计算选择 GPU 执行策略。">selects GPU execution strategies for force evaluation in GPUMD.</span></p>
+      <div class="pair"><h3 data-zh="机器学习原子间势的 GPU 加速">GPU acceleration of machine-learning potentials</h3><span class="time" data-zh="2026 年 7 月至今">Jul 2026 – present</span></div>
+      <p><span data-zh="开发">Developed</span> <a href="https://github.com/Wisevolve/Wisevolve-Potential-Engine" target="_blank" rel="noopener">Wisevolve Potential Engine</a> <span data-zh="加速 GPUMD 中的原子受力计算，并开发">to accelerate force calculations in GPUMD and</span> <a href="https://github.com/Wisevolve/Wisevolve-Potential-Trainer" target="_blank" rel="noopener">Wisevolve Potential Trainer</a> <span data-zh="在 GPU 上训练 NEP 和 qNEP 模型。">to train NEP and qNEP models on GPUs.</span></p>
     </article>
     <article>
-      <div class="pair"><h3><span data-zh="范德华异质结构的混合力场">Hybrid force fields for van der Waals heterostructures</span></h3><span class="time" data-zh="2023 年 6 月至 2026 年 5 月">Jun 2023 – May 2026</span></div>
-      <p><span data-zh="参与开发模块化混合势框架，结合层内机器学习势和依赖原子堆垛位置的层间势。在 GPUMD 与 LAMMPS 中实现 NEP + ILP，验证石墨烯、六方氮化硼和过渡金属硫族化合物的力学与热学性质。">Co-developed a modular framework combining intralayer machine-learning potentials with registry-dependent interlayer potentials. Implemented NEP + ILP in GPUMD and LAMMPS and tested mechanical and thermal predictions for graphene, hexagonal boron nitride and transition metal dichalcogenides.</span></p>
+      <div class="pair"><h3 data-zh="范德华异质结构的混合力场">Hybrid force fields for van der Waals heterostructures</h3><span class="time" data-zh="2023 年 6 月至 2026 年 5 月">Jun 2023 – May 2026</span></div>
+      <p data-zh="在欧阳稳根教授指导下，为 GPUMD 实现 NEP + ILP 混合势，分别描述层内成键和依赖堆垛构型的层间作用力。验证了模型对石墨烯、六方氮化硼和过渡金属硫族化合物力学与热学性质的预测。">Under Prof. Wengen Ouyang’s supervision, implemented NEP + ILP in GPUMD to model intralayer bonding and stacking-dependent interlayer forces. Validated mechanical and thermal predictions for graphene, hexagonal boron nitride and transition metal dichalcogenides.</p>
     </article>
     <article>
-      <div class="pair"><h3><a href="https://gpumd.cn/teams_en.html" target="_blank" rel="noopener">GPUMD</a> <span data-zh="与 NEP 开源开发">and NEP development</span></h3><span class="time" data-zh="2023 年 7 月至今">Jul 2023 – present</span></div>
-      <p><span data-zh="实现 SW + ILP、Tersoff + ILP 与 NEP + ILP，使用 NVIDIA Nsight Compute 分析 CUDA 内核，并参与开发">Implemented SW + ILP, Tersoff + ILP and NEP + ILP. Profiled CUDA kernels with NVIDIA Nsight Compute and contributed to</span> <a href="https://github.com/brucefan1983/GPUMD/pull/1273" target="_blank" rel="noopener"><span data-zh="弹簧加载摩擦模拟">spring-driven friction simulations</span></a> <span data-zh="和">and</span> <a href="https://github.com/brucefan1983/GPUMD/pull/1777" target="_blank" rel="noopener"><span data-zh="路径积分并行计算">parallel path-integral dynamics</span></a><span data-zh="功能。">.</span></p>
+      <div class="pair"><h3><a href="https://gpumd.cn/teams_en.html" target="_blank" rel="noopener">GPUMD</a> <span data-zh="开源开发">development</span></h3><span class="time" data-zh="2023 年 7 月至今">Jul 2023 – present</span></div>
+      <p><span data-zh="实现 SW + ILP 和 Tersoff + ILP 混合势，优化 GPU ">Implemented SW + ILP and Tersoff + ILP, optimized GPU </span><a href="https://github.com/brucefan1983/GPUMD/pull/806" target="_blank" rel="noopener"><span data-zh="近邻搜索">neighbor searches</span></a><span data-zh="，并支持">, and added support for </span><a href="https://github.com/brucefan1983/GPUMD/pull/1378" target="_blank" rel="noopener"><span data-zh="多种弹簧加载模式">multiple spring-loading modes</span></a><span data-zh="。">.</span></p>
     </article>
   </section>
 
   <section>
-    <h2 data-zh="企业实习">Industry experience</h2>
-    <div class="pair"><h3>YUSUR Technology · <span data-zh="C++ 软件开发实习生">C++ Software Engineering Intern</span></h3><span class="time" data-zh="2023 年 3 月至 6 月">Mar – Jun 2023</span></div>
-    <p><span data-zh="在 QEMU 中实现 QDMA 主机到设备的数据传输，并在硬件模拟器上调试 OpenNIC 驱动。">Implemented host-to-card QDMA transfers in QEMU and debugged the OpenNIC driver on a hardware simulator.</span></p>
-  </section>
-
-  <section>
-    <h2 data-zh="学术会议课程">Conference teaching</h2>
-    <div class="pair"><h3><a href="https://aircenter.nimte.ac.cn/view-31767.html" target="_blank" rel="noopener"><span data-zh="第一届 GPUMD 开发者大会，宁波">First GPUMD Developers’ Conference, Ningbo</span></a></h3><span class="time" data-zh="2025 年 7 月 1 日">1 Jul 2025</span></div>
-    <p><span data-zh="GPUMD 新增 NEP-ILP、SW-ILP、Tersoff-ILP 势函数介绍与使用。">Tutorial on using NEP + ILP, SW + ILP and Tersoff + ILP in GPUMD.</span></p>
-  </section>
-
-  <section>
-    <h2 data-zh="技术技能">Technical skills</h2>
-    <p><span data-zh="编程语言">Programming</span> · C/C++, CUDA C++, Python, MATLAB, Fortran</p>
-    <p><span data-zh="模拟与分析">Simulation and analysis</span> · GPUMD, LAMMPS, VASP, OVITO, Nsight Compute, Slurm</p>
+    <h2 data-zh="企业实习">Industry internship</h2>
+    <div class="position">
+      <h3>YUSUR Technology</h3>
+      <span class="location" data-zh="武汉">Wuhan, China</span>
+      <span data-zh="C++ 软件开发实习生">C++ Software Engineering Intern</span>
+      <span class="time" data-zh="2023 年 3 月至 6 月">Mar – Jun 2023</span>
+    </div>
+    <p data-zh="在 QEMU 中实现 QDMA 主机到设备的数据传输，并在硬件模拟器上调试 OpenNIC 驱动。">Implemented QDMA transfers from host to card in QEMU and debugged OpenNIC on a hardware simulator.</p>
   </section>
 
   <section id="publications">

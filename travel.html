@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Hekai Bu — software engineer at Wisevolve and research assistant at Bohai University. Molecular dynamics, layered materials, photography, cooking and travel.">
+  <meta name="description" content="Hekai Bu — software engineer at Wisevolve and research assistant at Bohai University. GPU software for machine-learning interatomic potentials, heat transport in 2D materials, photography, cooking and travel.">
   <title>Travel — Hekai Bu</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=6">
-  <script defer src="assets/site.js?v=6"></script>
-  <script defer src="assets/china-provinces.js?v=6"></script>
-  <script defer src="assets/travel-map.js?v=6"></script>
-  <link rel="stylesheet" href="assets/travel-map.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
+  <script defer src="assets/site.js?v=7"></script>
+  <script defer src="assets/china-provinces.js?v=7"></script>
+  <script defer src="assets/travel-map.js?v=7"></script>
+  <link rel="stylesheet" href="assets/travel-map.css?v=7">
 </head>
 <body id="home" class="inner" data-title="卜河凯 · 旅行">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -27,12 +27,12 @@
   <div class="wrap bar">
     <a class="brand" href="index.html">Hekai Bu</a>
     <nav id="nav" aria-label="Main" data-label="主导航">
+      <a href="about.html"><span data-zh="关于我">About</span></a>
       <a href="software.html"><span data-zh="软件">Software</span></a>
       <a href="research.html"><span data-zh="科研">Research</span></a>
       <a href="cooking.html"><span data-zh="烹饪">Cooking</span></a>
       <a href="modeling.html"><span data-zh="模特">Modeling</span></a>
       <a aria-current="page" href="travel.html"><span data-zh="旅行">Travel</span></a>
-      <a href="about.html"><span data-zh="关于我">About</span></a>
     </nav>
     <div class="actions">
       <button id="lang" lang="zh-CN" hidden>中文</button>
@@ -45,14 +45,13 @@
   <section id="travel" class="chapter wrap">
     <div class="label"><b>km &nbsp; / &nbsp; 10³ m</b> <span data-zh="旅行">Travel</span></div>
     <h1 class="heading" data-zh="走过的地方">Where I’ve been</h1>
-    <p class="lead"><span data-zh="庐山的日出，九江琵琶亭的灯火。实心圆标出有照片的地方。点圆点或对应地名，就能翻到那一站。">Sunrise on Mount Lu and an evening at Pipa Pavilion in Jiujiang. Solid dots mark places with photos. Pick one or its matching name to see the album.</span></p>
+    <p class="lead"><span data-zh="黄河边的一杯三炮台茶，庐山的一次日出。点实心圆或地名，可以翻到那一站的照片。">A cup of Sanpaotai tea by the Yellow River. A sunrise on Mount Lu. Choose a solid dot or a place name to see the photos.</span></p>
     <div class="travel-map" id="places"></div>
     <noscript><p>Harbin · Jinzhou · Beijing · Mount Tai · Lanzhou · Luoyang · Mount Hua · Mount Song · Mount Sawu · Wuhan · Chengdu · Jiujiang · Mount Lu · Changsha · Mount Longhu · Zunyi · Mount Wugong · Pingtan · Liuzhou · Shenzhen</p></noscript>
     <section class="photo-notes" id="travel-photos" tabindex="-1" aria-labelledby="album-heading">
       <div class="album-head">
         <h2 id="album-heading" aria-live="polite"><span data-zh="旅途相册">Travel photographs</span></h2>
         <div class="album-tools">
-          <button type="button" data-others hidden><span data-zh="未归类">Others</span></button>
           <button type="button" data-all hidden><span data-zh="全部照片">All photos</span></button>
           <a href="#places" class="back-map"><span data-zh="返回地图">Map</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a>
         </div>
@@ -62,17 +61,17 @@
       <figure data-place="jiujiang"><a href="assets/photos/tower.webp" class="shot" data-en="Jiujiang · Pipa Pavilion at night" data-cn="九江 · 夜里的琵琶亭"><img src="assets/photos/tower-sm.webp" width="640" height="853" loading="lazy" decoding="async" alt="Pipa Pavilion at night" data-alt="夜里的琵琶亭"></a><figcaption><span data-zh="九江">Jiujiang</span> <span data-zh="夜里的琵琶亭">Pipa Pavilion at night</span></figcaption></figure>
       <figure data-place="hua"><a href="assets/photos/summits.webp" class="shot" data-en="Mount Hua · Granite ridges" data-cn="华山群峰"><img src="assets/photos/summits-sm.webp" width="640" height="480" loading="lazy" decoding="async" alt="Granite ridges" data-alt="华山群峰"></a><figcaption><span data-zh="华山">Mount Hua</span> <span data-zh="华山群峰">Granite ridges</span></figcaption></figure>
       <figure data-place="beijing"><a href="assets/photos/ice.webp" class="shot" data-en="Beijing · Boya Pagoda by Weiming Lake" data-cn="北京 · 未名湖畔的博雅塔"><img src="assets/photos/ice-sm.webp" width="640" height="480" loading="lazy" decoding="async" alt="Boya Pagoda by Weiming Lake" data-alt="未名湖畔的博雅塔"></a><figcaption><span data-zh="北京">Beijing</span> <span data-zh="未名湖畔的博雅塔">Boya Pagoda by Weiming Lake</span></figcaption></figure>
+      <figure data-place="lanzhou"><a href="assets/photos/river.webp" class="shot" data-en="Lanzhou · Huanghe Wang beer and Sanpaotai tea by the Yellow River" data-cn="兰州 · 黄河边的“黄河王”啤酒和三炮台茶"><img src="assets/photos/river-sm.webp" width="640" height="480" loading="lazy" decoding="async" alt="Huanghe Wang beer and Sanpaotai tea by the Yellow River" data-alt="黄河边，桌上的“黄河王”啤酒和三炮台茶"></a><figcaption><span data-zh="兰州">Lanzhou</span> <span data-zh="黄河边的“黄河王”啤酒和三炮台茶">Huanghe Wang beer and Sanpaotai tea by the Yellow River</span></figcaption></figure>
       <figure data-place="lanzhou"><a href="assets/photos/raft.webp" class="shot" data-en="Lanzhou · Rafting on the Yellow River" data-cn="兰州 · 黄河筏上"><img src="assets/photos/raft-sm.webp" width="640" height="853" loading="lazy" decoding="async" alt="Rafting on the Yellow River" data-alt="黄河筏上"></a><figcaption><span data-zh="兰州">Lanzhou</span> <span data-zh="黄河筏上">Rafting on the Yellow River</span></figcaption></figure>
       <figure data-place="luoyang"><a href="assets/photos/stone.webp" class="shot" data-en="Luoyang · Longmen Grottoes" data-cn="洛阳 · 龙门石窟"><img src="assets/photos/stone-sm.webp" width="640" height="958" loading="lazy" decoding="async" alt="Longmen Grottoes" data-alt="龙门石窟"></a><figcaption><span data-zh="洛阳">Luoyang</span> <span data-zh="龙门石窟">Longmen Grottoes</span></figcaption></figure>
       <figure data-place="tai"><a href="assets/photos/taishan.webp" class="shot" data-en="Mount Tai · The steps to the Southern Heavenly Gate" data-cn="泰山 · 十八盘与南天门"><img src="assets/photos/taishan-sm.webp" width="480" height="720" loading="lazy" decoding="async" alt="The steps to the Southern Heavenly Gate" data-alt="十八盘与南天门"></a><figcaption><span data-zh="泰山">Mount Tai</span> <span data-zh="十八盘与南天门">The steps to the Southern Heavenly Gate</span></figcaption></figure>
       <figure data-place="longhu"><a href="assets/photos/shangqing.webp" class="shot" data-en="Mount Longhu · Shangqing Ancient Town" data-cn="龙虎山 · 上清古镇"><img src="assets/photos/shangqing-sm.webp" width="720" height="540" loading="lazy" decoding="async" alt="Shangqing Ancient Town" data-alt="上清古镇"></a><figcaption><span data-zh="龙虎山">Mount Longhu</span> <span data-zh="上清古镇">Shangqing Ancient Town</span></figcaption></figure>
       <figure data-place="harbin"><a href="assets/photos/harbin.webp" class="shot" data-en="Harbin · Ice and Snow World" data-cn="哈尔滨 · 冰雪大世界"><img src="assets/photos/harbin-sm.webp" width="505" height="720" loading="lazy" decoding="async" alt="Ice and Snow World" data-alt="冰雪大世界"></a><figcaption><span data-zh="哈尔滨">Harbin</span> <span data-zh="冰雪大世界">Ice and Snow World</span></figcaption></figure>
       <figure data-place="wugong"><a href="assets/photos/wugong.webp" class="shot" data-en="Mount Wugong · A summit in the mist" data-cn="武功山 · 雾中的山顶石碑"><img src="assets/photos/wugong-sm.webp" width="540" height="720" loading="lazy" decoding="async" alt="A summit in the mist" data-alt="雾中的山顶石碑"></a><figcaption><span data-zh="武功山">Mount Wugong</span> <span data-zh="雾中的山顶石碑">A summit in the mist</span></figcaption></figure>
-      <figure data-place="others"><a href="assets/photos/river.webp" class="shot" data-en="Others · A table by the river" data-cn="未归类 · 河畔茶桌"><img src="assets/photos/river-sm.webp" width="640" height="480" loading="lazy" decoding="async" alt="A table by the river" data-alt="河畔茶桌"></a><figcaption><span data-zh="未归类">Others</span> <span data-zh="河畔茶桌">A table by the river</span></figcaption></figure>
       </div>
     </section>
   </section>
-  <section class="wrap onward"><a href="modeling.html"><svg aria-hidden="true" class="icon "><use href="#left"/></svg><span data-zh="模特">Modeling</span></a><a href="about.html"><small><span data-zh="下一站">Up next</span></small><span data-zh="关于我">About</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></section>
+  <section class="wrap onward"><a href="modeling.html"><svg aria-hidden="true" class="icon "><use href="#left"/></svg><span data-zh="模特">Modeling</span></a><a href="index.html"><small><span data-zh="返回">Back to</span></small><span data-zh="首页">Home</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></section>
 </main>
 <footer id="contact">
   <div class="wrap">
