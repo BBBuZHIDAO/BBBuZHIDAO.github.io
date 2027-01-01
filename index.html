@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="I build GPU software and study heat transport in 2D materials. Away from work, I cook, travel and model part-time.">
-  <link rel="canonical" href="https://bbbuzhidao.github.io/">
+  <link rel="canonical" href="https://hekaibu.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hekai Bu">
-  <meta property="og:url" content="https://bbbuzhidao.github.io/">
+  <meta property="og:url" content="https://hekaibu.github.io/">
   <meta property="og:title" content="Hekai Bu — Different scales of life.">
   <meta property="og:description" content="I build GPU software and study heat transport in 2D materials. Away from work, I cook, travel and model part-time.">
-  <meta property="og:image" content="https://bbbuzhidao.github.io/assets/share/index.jpg">
+  <meta property="og:image" content="https://hekaibu.github.io/assets/share/index.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,182 +18,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hekai Bu — Different scales of life.">
   <meta name="twitter:description" content="I build GPU software and study heat transport in 2D materials. Away from work, I cook, travel and model part-time.">
-  <meta name="twitter:image" content="https://bbbuzhidao.github.io/assets/share/index.jpg">
+  <meta name="twitter:image" content="https://hekaibu.github.io/assets/share/index.jpg">
   <meta name="twitter:image:alt" content="Hekai Bu in profile beside the words “Different scales of life.”">
   <title>Hekai Bu — Different scales of life.</title>
-  <link rel="icon" href="data:,">
-  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=10">
-  <script defer src="assets/site.js?v=10"></script>
-  <script defer src="assets/china-provinces.js?v=7"></script>
-  <script defer src="assets/travel-map.js?v=10"></script>
-  <link rel="stylesheet" href="assets/scales.css?v=9">
-  <script defer src="assets/scales.js?v=9"></script>
-  <link rel="stylesheet" href="assets/travel-map.css?v=10">
+  <script>
+    location.replace("https://hekaibu.github.io/" + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://hekaibu.github.io/"></noscript>
 </head>
-<body id="home" class="landing" data-title="卜河凯 · 生活的不同尺度">
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-  <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
-  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
-</svg>
-<a href="#main" class="skip"><span data-zh="跳转到正文">Skip to content</span></a>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="index.html">Hekai Bu</a>
-    <nav id="nav" aria-label="Main" data-label="主导航">
-      <a href="about.html"><span data-zh="关于我">About</span></a>
-      <a href="software.html"><span data-zh="软件">Software</span></a>
-      <a href="research.html"><span data-zh="科研">Research</span></a>
-      <a href="cooking.html"><span data-zh="烹饪">Cooking</span></a>
-      <a href="modeling.html"><span data-zh="模特">Modeling</span></a>
-      <a href="travel.html"><span data-zh="旅行">Travel</span></a>
-    </nav>
-    <div class="actions">
-      <button id="lang" lang="zh-CN" hidden>中文</button>
-      <a href="#contact" class="contact-link"><span data-zh="联系我">Contact</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-      <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="菜单" hidden><i></i><i></i></button>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="hero wrap" aria-labelledby="name">
-    <div class="intro">
-      <h1 id="name">Heka<span class="accent-i"><span>i</span></span> Bu<span class="signature" data-zh="卜河凯"></span></h1>
-      <p><span data-zh="我在智演科技（锦州）做软件开发工程师，同时在渤海大学做科研助研。我主要开发 GPU 软件，加速机器学习势函数的训练与计算，也研究二维材料中的热输运。">I’m a software engineer at <strong>Wisevolve</strong> and a research assistant at <strong>Bohai University</strong>. I build GPU software to train and evaluate machine-learning interatomic potentials. I also study heat transport in 2D materials.</span></p>
-      <p class="aside"><span data-zh="我也喜欢下厨和旅行，偶尔做兼职模特。">I also cook, travel and model part-time.</span></p>
-      <div class="profile-links">
-        <a class="text-link" href="cv.html"><span data-zh="学术简历">Academic CV</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-        <a href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&amp;hl=en" class="text-link" target="_blank" rel="noopener"><span data-zh="谷歌学术">Scholar</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-        <a href="https://github.com/BBBuZHIDAO" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-
-      </div>
-    </div>
-    <a class="portrait" href="modeling.html" aria-label="Modeling portfolio" data-label="模特作品"><img fetchpriority="high" src="assets/photos/profile.webp" alt="Hekai Bu in profile" data-alt="卜河凯的侧影"></a>
-  </section>
-  <section class="scales wrap" id="scales" aria-labelledby="scale-title">
-    <div class="lens">
-      <div class="tour-heading">
-        <h2 id="scale-title"><span data-zh="生活的不同尺度。">Different scales of life.</span></h2>
-        <div class="ruler journey-scale index-scale" role="group" aria-label="Jump to scale" data-label="跳到相应尺度">
-          <a href="#scale-software"><b>Å</b><span data-zh="软件">Software</span></a>
-          <a href="#scale-research"><b>nm</b><span data-zh="科研">Research</span></a>
-          <a href="#scale-cooking"><b>cm</b><span data-zh="烹饪">Cooking</span></a>
-          <a href="#scale-modeling"><b>m</b><span data-zh="模特">Modeling</span></a>
-          <a href="#scale-travel"><b>km</b><span data-zh="旅行">Travel</span></a>
-        </div>
-      </div>
-      <div class="stops">
-        <div class="crystal" aria-hidden="true"><canvas class="matter"></canvas><canvas class="flux"></canvas></div>
-        <article class="stop software" id="scale-software">
-          <div class="visual"><img src="assets/pair.svg" alt="Forces on two atoms" data-alt="两个原子之间的力"></div>
-          <div class="scene-copy">
-            <div class="coordinate"><b>Å</b><small>10⁻¹⁰ m</small><span data-zh="软件">Software</span></div>
-            <h3><span data-zh="原子之间的力">A pair of atoms</span></h3>
-            <p><span data-zh="F₁ 和 F₂ 是这两个原子对彼此施加的力。每走一个时间步，我写的 GPU 程序就要算出数百万个原子各自受到的合力。">F₁ and F₂ show the forces these two atoms exert on each other. I write GPU code to calculate the net force on each of millions of atoms at every time step.</span></p>
-            <a class="text-link" href="software.html"><span data-zh="看我写的软件">Software I work on</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-          </div>
-        </article>
-        <article class="stop research" id="scale-research">
-          <div class="visual"><img class="heat-sketch" src="assets/layer-heat.svg?v=10" alt="Heat flows from the warmer layer to the cooler one" data-alt="热量由较热的一层流向较冷的一层"></div>
-          <div class="scene-copy">
-            <div class="coordinate"><b>nm</b><small>10⁻⁹ m</small><span data-zh="科研">Research</span></div>
-            <h3><span data-zh="轻轻转动一层原子">Two layers, slightly twisted</span></h3>
-            <p><span data-zh="热从较热的一层传到较冷的一层。把其中一层轻轻转过几度，热量穿过界面的速度会变吗？">Heat flows from the warmer sheet to the cooler one. How does the flow change if I rotate one sheet by a few degrees?</span></p>
-            <a class="text-link" href="research.html"><span data-zh="研究与论文">Research and papers</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-          </div>
-        </article>
-        <article class="stop cooking" id="scale-cooking">
-          <div class="visual"><div class="dishes"><img src="assets/photos/pork-belly.webp" decoding="async" alt="Pork belly in the wok" data-alt="锅里的五花肉"><img src="assets/photos/peas-sm.webp" decoding="async" alt="Pork and green peas" data-alt="青豆炒肉"><img src="assets/photos/soup-spoon-sm.webp" decoding="async" alt="Chicken soup with red dates" data-alt="红枣鸡汤"></div></div>
-          <div class="scene-copy">
-            <div class="coordinate"><b>cm</b><small>10⁻² m</small><span data-zh="烹饪">Cooking</span></div>
-            <h3><span data-zh="今天吃什么">Dinner at home</span></h3>
-            <p><span data-zh="翻了翻手机里的照片，才发现我炒什么都爱放点青椒。小炒几分钟就能出锅，汤倒是可以慢慢等。">Peppers turn up in a lot of my stir-fries. And if there’s a pot of soup on the stove, I’m happy to wait for it.</span></p>
-            <a class="text-link" href="cooking.html"><span data-zh="翻翻我的家常菜">What I cook</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-          </div>
-        </article>
-        <article class="stop modeling" id="scale-modeling">
-          <div class="visual"><img src="assets/photos/backlit.webp" decoding="async" alt="Backlit portrait · KUI" data-alt="逆光侧影 · KUI"></div>
-          <div class="scene-copy">
-            <div class="coordinate"><b>m</b><small>10⁰ m</small><span data-zh="模特">Modeling</span></div>
-            <h3><span data-zh="镜头前的我">In front of the camera</span></h3>
-            <p><span data-zh="工作之外，我也做兼职模特。这张照片里，光只落在侧脸的轮廓上，剩下的都留给了影子。">I model part-time. In this portrait, the light catches just the edge of my face. The rest is almost entirely in shadow.</span></p>
-            <a class="text-link" href="modeling.html"><span data-zh="看模特作品">Portraits and modeling</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-          </div>
-        </article>
-        <article class="stop travel" id="scale-travel">
-          <div class="visual"><div class="travel-map map-film"></div><noscript><img src="assets/photos/summits.webp" decoding="async" alt="Mountain peaks" data-alt="山峰"></noscript></div>
-          <div class="scene-copy">
-            <div class="coordinate"><b>km</b><small>10³ m</small><span data-zh="旅行">Travel</span></div>
-            <h3><span data-zh="走过的地方">Where I’ve been</span></h3>
-            <p><span data-zh="在庐山等日出，在九江看琵琶亭的灯火，在兰州的黄河边喝三炮台。点地图上的实心圆，可以翻到那一站的照片。">Sunrise on Mount Lu, the lights of Pipa Pavilion in Jiujiang, and Sanpaotai tea by the Yellow River in Lanzhou. Tap a solid dot to see the photos.</span></p>
-            <a class="text-link" href="travel.html"><span data-zh="地图与旅行照片">Map and travel photos</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-          </div>
-        </article>
-      </div>
-      <div class="instrument">
-        <span class="guide"><svg aria-hidden="true" class="icon "><use href="#down"/></svg><span data-zh="向下滚动，或左右拖动刻度">Scroll or drag the scale</span></span>
-        <a class="skip-tour" href="#featured"><span data-zh="代表作">Selected work</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a>
-      </div>
-    </div>
-  </section>
-  <section class="featured chapter wrap" id="featured">
-    <div class="section-head">
-      <h2><span data-zh="代表作">Selected work</span></h2>
-      <div class="work-links"><a class="text-link" href="research.html#publications"><span data-zh="全部论文">All publications</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></div>
-    </div>
-    <div class="features">
-      <article>
-        <a class="plate-art wpe" href="https://arxiv.org/abs/2610.17366" target="_blank" rel="noopener" aria-label="WPE"><strong><span data-zh="1.09 亿">109M</span></strong><span data-zh="原子步 / 秒">atom-steps / s</span></a>
-        <div class="kicker">WPE <span>·</span> <span data-zh="第一作者">First author</span></div>
-        <h3><a href="https://arxiv.org/abs/2610.17366" target="_blank" rel="noopener"><span data-zh="Wisevolve Potential Engine">Wisevolve Potential Engine</span></a></h3>
-        <p><span data-zh="GPU 分子动力学。图中是单张 RTX 5090 上 106 个 NEP 任务的中位吞吐量。">Molecular dynamics on a GPU. The median across 106 NEP workloads on one RTX 5090.</span></p>
-        <div class="links"><a href="https://arxiv.org/abs/2610.17366" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/Wisevolve/Wisevolve-Potential-Engine" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
-      </article>
-      <article>
-        <a class="plate-art wpt" href="https://arxiv.org/abs/2612.21088" target="_blank" rel="noopener" aria-label="WPT"><strong>37.6 <span data-zh="分钟">min</span></strong><span data-zh="100 轮训练">100 epochs</span></a>
-        <div class="kicker">WPT <span>·</span> <span data-zh="第一作者">First author</span></div>
-        <h3><a href="https://arxiv.org/abs/2612.21088" target="_blank" rel="noopener"><span data-zh="Wisevolve Potential Trainer">Wisevolve Potential Trainer</span></a></h3>
-        <p><span data-zh="在单张 RTX 5090 上，用 NEP89 的 537,641 个构型训练原子间势。">Training an interatomic potential on 537,641 NEP89 structures using one RTX 5090.</span></p>
-        <div class="links"><a href="https://arxiv.org/abs/2612.21088" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://github.com/Wisevolve/Wisevolve-Potential-Trainer" class="text-link" target="_blank" rel="noopener"><span data-zh="GitHub">GitHub</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
-      </article>
-      <article>
-        <a class="plate-art jmps" href="https://doi.org/10.1016/j.jmps.2026.106540" target="_blank" rel="noopener" aria-label="JMPS"><img src="assets/forces-jmps.svg" alt="Interactions within and between layers" data-alt="层内与层间相互作用示意图"></a>
-        <div class="kicker">JMPS <span>·</span> <span data-zh="共同第一作者">Co-first author</span></div>
-        <h3><a href="https://doi.org/10.1016/j.jmps.2026.106540" target="_blank" rel="noopener"><span data-zh="层内与层间的相互作用">Forces within and between layers</span></a></h3>
-        <p><span data-zh="用机器学习势计算同一层内的成键作用，用独立的物理模型处理层与层之间的力。">A machine-learned potential for bonds within a sheet and a separate physical model for forces across the gap.</span></p>
-        <div class="links"><a href="https://doi.org/10.1016/j.jmps.2026.106540" class="text-link" target="_blank" rel="noopener"><span data-zh="论文">Paper</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2504.12985" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
-      </article>
-      <article>
-        <a class="plate-art jctc" href="https://doi.org/10.1021/acs.jctc.5c01950" target="_blank" rel="noopener" aria-label="JCTC"><img src="assets/heat-jctc.svg" alt="Heat flow between two layers" data-alt="热从一层传到另一层"></a>
-        <div class="kicker">JCTC <span>·</span> <span data-zh="共同第一作者">Co-first author</span></div>
-        <h3><a href="https://doi.org/10.1021/acs.jctc.5c01950" target="_blank" rel="noopener"><span data-zh="跨界面的热输运">Heat across an interface</span></a></h3>
-        <p><span data-zh="我在 GPUMD 中实现了 NEP + ILP 混合势，用它研究范德华界面的热输运。">I implemented the NEP + ILP hybrid potential in GPUMD to study heat flow across van der Waals interfaces.</span></p>
-        <div class="links"><a href="https://doi.org/10.1021/acs.jctc.5c01950" class="text-link" target="_blank" rel="noopener"><span data-zh="论文">Paper</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><a href="https://arxiv.org/abs/2505.00376" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本">Preprint</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div>
-      </article>
-    </div>
-  </section>
-  <section class="glimpses chapter wrap">
-    <div class="section-head">
-      <h2><span data-zh="工作之外">After hours</span></h2>
-      <a class="text-link" href="about.html"><span data-zh="关于我">About me</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-    </div>
-    <div class="frames">
-      <a href="cooking.html#table"><div><img src="assets/photos/peas-sm.webp" decoding="async" alt="Home cooking" data-alt="家常菜"></div><span data-zh="我的小炒">From my kitchen</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-      <a href="modeling.html#location"><div><img src="assets/photos/night-motion-sm.webp" decoding="async" alt="Black-and-white street portrait" data-alt="黑白街头人像"></div><span data-zh="街灯掠过">Passing lights</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-      <a href="travel.html#lu"><div><img src="assets/photos/horizon-sm.webp" decoding="async" alt="Morning above the clouds on Mount Lu" data-alt="庐山云海"></div><span data-zh="庐山晨光">Morning on Mount Lu</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a>
-    </div>
-  </section>
-</main>
-<footer id="contact">
-  <div class="wrap">
-    <p><span data-zh="科研、软件开发或摄影合作">For research, software or photography collaborations</span></p>
-    <a class="mail" href="mailto:hekai_bu@whu.edu.cn">hekai_bu@whu.edu.cn <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-    <div class="end"><span>© Hekai Bu</span><a href="#home"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a></div>
-  </div>
-</footer>
+<body>
+  <p>Hekai Bu · <a href="https://hekaibu.github.io/">https://hekaibu.github.io/</a></p>
 </body>
 </html>

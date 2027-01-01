@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="How does a small twist change heat flow between layers? My research on interatomic potentials, molecular dynamics and heat transfer.">
-  <link rel="canonical" href="https://bbbuzhidao.github.io/research.html">
+  <link rel="canonical" href="https://hekaibu.github.io/research.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hekai Bu">
-  <meta property="og:url" content="https://bbbuzhidao.github.io/research.html">
+  <meta property="og:url" content="https://hekaibu.github.io/research.html">
   <meta property="og:title" content="Heat transport in 2D materials — Hekai Bu">
   <meta property="og:description" content="How does a small twist change heat flow between layers? My research on interatomic potentials, molecular dynamics and heat transfer.">
-  <meta property="og:image" content="https://bbbuzhidao.github.io/assets/share/research.jpg">
+  <meta property="og:image" content="https://hekaibu.github.io/assets/share/research.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,165 +18,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Heat transport in 2D materials — Hekai Bu">
   <meta name="twitter:description" content="How does a small twist change heat flow between layers? My research on interatomic potentials, molecular dynamics and heat transfer.">
-  <meta name="twitter:image" content="https://bbbuzhidao.github.io/assets/share/research.jpg">
+  <meta name="twitter:image" content="https://hekaibu.github.io/assets/share/research.jpg">
   <meta name="twitter:image:alt" content="Two atomic sheets with wavy arrows showing heat flow across their interface.">
   <title>Research — Hekai Bu</title>
-  <link rel="icon" href="data:,">
-  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=10">
-  <script defer src="assets/site.js?v=10"></script>
+  <script>
+    location.replace("https://hekaibu.github.io/research.html" + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://hekaibu.github.io/research.html"></noscript>
 </head>
-<body id="home" class="inner" data-title="卜河凯 · 科研">
-<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-  <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
-  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
-</svg>
-<a href="#main" class="skip"><span data-zh="跳转到正文">Skip to content</span></a>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="index.html">Hekai Bu</a>
-    <nav id="nav" aria-label="Main" data-label="主导航">
-      <a href="about.html"><span data-zh="关于我">About</span></a>
-      <a href="software.html"><span data-zh="软件">Software</span></a>
-      <a aria-current="page" href="research.html"><span data-zh="科研">Research</span></a>
-      <a href="cooking.html"><span data-zh="烹饪">Cooking</span></a>
-      <a href="modeling.html"><span data-zh="模特">Modeling</span></a>
-      <a href="travel.html"><span data-zh="旅行">Travel</span></a>
-    </nav>
-    <div class="actions">
-      <button id="lang" lang="zh-CN" hidden>中文</button>
-      <a href="#contact" class="contact-link"><span data-zh="联系我">Contact</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-      <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="菜单" hidden><i></i><i></i></button>
-    </div>
-  </div>
-</header>
-<main id="main">
-
-  <section id="research" class="chapter wrap">
-    <div class="label"><b>nm &nbsp; / &nbsp; 10⁻⁹ m</b> <span data-zh="科研">Research</span></div>
-    <div class="research-body">
-      <div class="science">
-        <h1 class="heading" data-zh="二维材料中的热输运">Heat transport in 2D materials</h1>
-        <p><span data-zh="将两片二维材料叠在一起，轻轻转动其中一片，就会改变界面两侧原子的排列方式。我研究这种变化如何影响热量从一层传到另一层。">A small twist between two stacked layers changes how their atoms line up. I study how this change in alignment affects heat flow across the interface.</span></p>
-        <p><span data-zh="在武汉大学欧阳稳根教授的指导下，我为 GPUMD 编写了 NEP + ILP 混合势的 GPU 代码。我们用机器学习势 NEP 描述层内成键，用层间势 ILP 描述层与层之间的相互作用，再通过分子动力学模拟研究界面传热。">Under the supervision of Professor Wengen Ouyang at Wuhan University, I wrote the GPU code for the NEP + ILP hybrid potential in GPUMD. It combines a machine-learned model of bonding within each layer (NEP) with a model of the forces between layers (ILP).</span></p>
-        <p><span data-zh="我们模拟了 MoS₂、MoSe₂、WS₂ 和 WSe₂ 各自的同质叠层。层间转角从 0° 增至约 5° 时，界面上高效传热的区域缩小，四种材料的面外热导率都明显下降。">We simulated stacks made entirely of MoS₂, MoSe₂, WS₂ or WSe₂. In each material, increasing the twist angle from 0° to about 5° shrank the regions where heat flowed most efficiently and sharply reduced cross-plane thermal conductivity.</span></p>
-        <div class="links">
-          <a href="https://doi.org/10.1016/j.jmps.2026.106540" class="text-link" target="_blank" rel="noopener"><span data-zh="方法 · JMPS">Method · JMPS</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-          <a href="https://doi.org/10.1021/acs.jctc.5c01950" class="text-link" target="_blank" rel="noopener"><span data-zh="热输运 · JCTC">Heat transport · JCTC</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-          <a href="https://doi.org/10.1021/acsnano.4c12148" class="text-link" target="_blank" rel="noopener"><span data-zh="转角 · ACS Nano">Twist angle · ACS Nano</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-        </div>
-      </div>
-      <figure class="layer-figure">
-        <img src="assets/layer-heat.svg?v=10" alt="Three arrows show the net heat flow between two atomic layers" data-alt="三支箭头表示两层原子之间的净热流方向">
-        <figcaption><span data-zh="热流方向示意，从较热的上层到较冷的下层。">Heat flows from the warmer layer to the cooler one.</span></figcaption>
-      </figure>
-    </div>
-    <section id="citations" class="citations">
-      <div class="impact">
-        <h2><span data-zh="被引情况">Citations</span></h2>
-        <dl>
-          <div><dt><span data-zh="总引用">Total citations</span></dt><dd>390</dd></div>
-          <div><dt><span data-zh="h 指数">h-index</span></dt><dd>6</dd></div>
-          <div><dt><span data-zh="i10 指数">i10-index</span></dt><dd>5</dd></div>
-        </dl>
-        <div class="reference"><a href="https://scholar.google.com/citations?user=on0EFOUAAAAJ&amp;hl=en" class="text-link" target="_blank" rel="noopener"><span data-zh="Google Scholar">Google Scholar</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><time datetime="2026-12-31">2026.12.31</time></div>
-      </div>
-      <figure class="trend">
-        <figcaption><span data-zh="年度引用次数">Citations per year</span></figcaption>
-        <svg viewBox="0 0 450 180" role="img" aria-label="2025: 48, 2026: 327">
-          <defs><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ca472d" stop-opacity=".22"/><stop offset="1" stop-color="#ca472d" stop-opacity=".015"/></linearGradient></defs>
-          <path d="M16 42H434M16 78H434M16 114H434M16 150H434" stroke="#dedad1" fill="none"/>
-          <path d="M53 133.12L397 35V150H53Z" fill="url(#glow)"/>
-          <path d="M53 133.12L397 35" fill="none" stroke="#ba432a" stroke-width="2.4"/>
-          <g fill="#ba432a" stroke="#faf9f6" stroke-width="2"><circle cx="53" cy="133.12" r="5.8"><title>2025 · 48</title></circle><circle cx="397" cy="35" r="5.8"><title>2026 · 327</title></circle></g>
-          <g text-anchor="middle" fill="currentColor"><text x="53" y="118.12">48</text><text x="53" y="173">2025</text><text x="397" y="20">327</text><text x="397" y="173">2026</text></g>
-        </svg>
-        <small><span data-zh="折线只显示 Google Scholar 列出的年份。总引用采用主页公布的总数。">Only years shown by Google Scholar are plotted. The profile reports the total separately.</span></small>
-      </figure>
-    </section>
-    <details class="papers" id="publications" open>
-      <summary><span data-zh="论文目录">Publications</span> <small><span data-zh="8 篇期刊论文  /  5 篇独立预印本">8 journal articles  /  5 preprints</span></small><svg aria-hidden="true" class="icon "><use href="#plus"/></svg></summary>
-      <ul class="paper-list">
-
-      <li><a href="https://doi.org/10.1016/j.jmps.2026.106540" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Modular hybrid machine learning and physics-based potentials for scalable modeling of van der Waals heterostructures</h4><p><b>H. Bu</b>, W. Jiang, P. Ying, T. Liang, Z. Fan, W. Ouyang · <span data-zh="共同第一作者">Co-first author</span></p><p>Journal of the Mechanics and Physics of Solids · 210, 106540</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><div class="earlier"><a href="https://arxiv.org/abs/2504.12985" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本 · arXiv 2504.12985">Earlier version · arXiv 2504.12985</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div></li>
-
-      <li><a href="https://doi.org/10.1021/acs.jctc.5c01950" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Accurate Modeling of Interfacial Thermal Transport in van der Waals Heterostructures via Hybrid Machine Learning and Registry-Dependent Potentials</h4><p>W. Jiang, <b>H. Bu</b>, T. Liang, P. Ying, Z. Fan, J. Xu, W. Ouyang · <span data-zh="共同第一作者">Co-first author</span></p><p>Journal of Chemical Theory and Computation · 22, 4699–4715</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><div class="earlier"><a href="https://arxiv.org/abs/2505.00376" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本 · arXiv 2505.00376">Earlier version · arXiv 2505.00376</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div></li>
-
-      <li><a href="https://doi.org/10.1039/D6CP04061F" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Interfacial reconstruction in twisted diamane revealed by machine-learned potentials</h4><p>W. Jiang, <b>H. Bu</b></p><p>Physical Chemistry Chemical Physics · 28, 30171–30181</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://doi.org/10.1021/acsami.6c10149" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Nanopore-Induced Thickness Independence of In-Plane Thermal Transport in Few-Layer Graphitic Carbon Nitride</h4><p>W. Jiang, <b>H. Bu</b>, X. Wu, M. Nomura, Y. Ni</p><p>ACS Applied Materials & Interfaces · 18, 53783–53794</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://doi.org/10.1016/j.icheatmasstransfer.2025.109935" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Chirality-dependent strain modulation of thermal conductivity in double-walled molybdenum disulfide nanotubes</h4><p>W. Jiang, <b>H. Bu</b>, K. Zhang, B. Wu, W. Ouyang</p><p>International Communications in Heat and Mass Transfer · 170, 109935</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://doi.org/10.1021/acsnano.4c12148" target="_blank" rel="noopener">
-        <span class="year">2025</span>
-        <div><h4>Moiré-Driven Interfacial Thermal Transport in Twisted Transition Metal Dichalcogenides</h4><p>W. Jiang, T. Liang, <b>H. Bu</b>, J. Xu, W. Ouyang</p><p>ACS Nano · 19, 16287–16296</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><div class="earlier"><a href="https://arxiv.org/abs/2503.09141" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本 · arXiv 2503.09141">Earlier version · arXiv 2503.09141</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div></li>
-
-      <li><a href="https://doi.org/10.1002/mgea.70028" target="_blank" rel="noopener">
-        <span class="year">2025</span>
-        <div><h4>GPUMD 4.0: A high-performance molecular dynamics package for versatile materials simulations with machine-learned potentials</h4><p>K. Xu, <b>H. Bu</b>, S. Pan, E. Lindgren, Y. Wu, et al.</p><p>Materials Genome Engineering Advances · 3, e70028</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://doi.org/10.1063/5.0278798" target="_blank" rel="noopener">
-        <span class="year">2025</span>
-        <div><h4>PYSED: A tool for extracting kinetic-energy-weighted phonon dispersion and lifetime from molecular dynamics simulations</h4><p>T. Liang, W. Jiang, K. Xu, <b>H. Bu</b>, Z. Fan, W. Ouyang, J. Xu</p><p>Journal of Applied Physics · 138, 075101</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a><div class="earlier"><a href="https://arxiv.org/abs/2505.00353" class="text-link" target="_blank" rel="noopener"><span data-zh="预印本 · arXiv 2505.00353">Earlier version · arXiv 2505.00353</span><svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></div></li>
-      <li class="pre-label" id="preprints"><span data-zh="预印本">Preprints</span></li>
-      <li><a href="https://arxiv.org/abs/2612.44716" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Foundation-model knowledge distillation for high-throughput molecular dynamics across materials and interfaces</h4><p>F. Zhou, W. Qiu, Z. Yan, Z. Zhao, W. Jiang, D. Li, Y. Bao, X. Zhang, J. Guo, Y. Hu, <b>H. Bu</b>, et al.</p><p>arXiv · 2612.44716</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://arxiv.org/abs/2612.21088" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Wisevolve Potential Trainer: Sub-Hour Training of NEP and qNEP Models on a Single GPU</h4><p><b>H. Bu</b>, Z. Fan</p><p>arXiv · 2612.21088</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://arxiv.org/abs/2611.30015" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Nonmonotonic In-Plane Thermal Transport in Metal-Embedded Graphitic Carbon Nitride</h4><p>W. Jiang, <b>H. Bu</b>, W. Qiu, Y. Ni</p><p>arXiv · 2611.30015</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://arxiv.org/abs/2611.27103" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Axial Thermal Transport in Transition Metal Chalcogenide Nanowires from Machine-Learning Molecular Dynamics Simulations</h4><p>W. Jiang, <b>H. Bu</b></p><p>arXiv · 2611.27103</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-
-      <li><a href="https://arxiv.org/abs/2610.17366" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <div><h4>Wisevolve Potential Engine: Machine-Learning Molecular Dynamics at 100 Million Atom-Steps per Second on a Single GPU</h4><p><b>H. Bu</b>, Z. Fan</p><p>arXiv · 2610.17366</p></div>
-        <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a></li>
-      </ul>
-    </details>
-  </section>
-  <section class="wrap onward"><p><span data-zh="研究了一天传热，回到家就轮到炒锅上场了。">After a day thinking about heat, I like to put a pan on the stove.</span></p><a href="software.html"><svg aria-hidden="true" class="icon "><use href="#left"/></svg><span data-zh="软件">Software</span></a><a href="cooking.html"><small><span data-zh="下一站">Up next</span> · cm</small><span data-zh="烹饪">Cooking</span><svg aria-hidden="true" class="icon "><use href="#right"/></svg></a></section>
-</main>
-<footer id="contact">
-  <div class="wrap">
-    <p><span data-zh="科研、软件开发或摄影合作">For research, software or photography collaborations</span></p>
-    <a class="mail" href="mailto:hekai_bu@whu.edu.cn">hekai_bu@whu.edu.cn <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-    <div class="end"><span>© Hekai Bu</span><a href="#home"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a></div>
-  </div>
-</footer>
+<body>
+  <p>Hekai Bu · <a href="https://hekaibu.github.io/research.html">https://hekaibu.github.io/research.html</a></p>
 </body>
 </html>
